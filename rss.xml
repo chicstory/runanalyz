@@ -5,8 +5,40 @@
     <link>https://runanalyz.com/</link>
     <description>스포츠 생체역학과 운동생리학 연구 기반의 러닝 사이언스, 부상 재활, 마라톤 코스 공략 및 체력 진단 매거진</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 21 Nov 2026 03:36:04 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 23 Nov 2026 13:14:46 +0900</lastBuildDate>
     <atom:link href="https://runanalyz.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>겨울 러닝 중 땀이 너무 많이 나서 추울 때: 증발 냉각(Afterdrop)과 복장·체온 방어 전략</title>
+      <link>https://runanalyz.com/articles/winter-running-excessive-sweating-chills-afterdrop.html</link>
+      <guid isPermaLink="true">https://runanalyz.com/articles/winter-running-excessive-sweating-chills-afterdrop.html</guid>
+      <pubDate>Mon, 23 Nov 2026 09:00:00 +0900</pubDate>
+      <category>동계 러닝 · 체온 조절 &amp; 레이어링</category>
+      <description><![CDATA[겨울 달리기를 할 때 땀이 너무 많이 나서 오히려 한기가 들고 추워지는 이유(증발 냉각과 애프터드롭 현상)를 생리학적으로 설명하고, 베이스레이어 소재 선택과 러닝 후 체온 방어 루틴을 정리했습니다.]]></description>
+    </item>
+    <item>
+      <title>숨은 안 차는데 심박수 210bpm? 달리는데 자꾸 떨어지는 심박수: 워치 오류 vs 부정맥 구별법</title>
+      <link>https://runanalyz.com/articles/senior-runner-high-heart-rate-210-or-sudden-drop-ppg-guide.html</link>
+      <guid isPermaLink="true">https://runanalyz.com/articles/senior-runner-high-heart-rate-210-or-sudden-drop-ppg-guide.html</guid>
+      <pubDate>Mon, 23 Nov 2026 09:00:00 +0900</pubDate>
+      <category>심박 데이터 · 시니어 &amp; 광학 센서</category>
+      <description><![CDATA[50~60대 러너가 달릴 때 숨은 안 차는데 워치 심박수만 200~210bpm으로 찍히거나, 반대로 뛰는 도중 심박수가 갑자기 뚝 떨어지는 원인을 분석합니다. 광학 센서(PPG) 오류와 실제 심장 신호 구별법을 정리했습니다.]]></description>
+    </item>
+    <item>
+      <title>러닝용 양말 신어도 발톱이 아픈 이유: 양말 두께·압박과 검은 발톱(러너스 토) 예방 세팅</title>
+      <link>https://runanalyz.com/articles/running-socks-toenail-bruise-black-nail-fit.html</link>
+      <guid isPermaLink="true">https://runanalyz.com/articles/running-socks-toenail-bruise-black-nail-fit.html</guid>
+      <pubDate>Mon, 23 Nov 2026 09:00:00 +0900</pubDate>
+      <category>장비 · 양말 &amp; 발톱 부상 예방</category>
+      <description><![CDATA[비싼 러닝용 양말을 신었는데도 발톱이 아프거나 멍드는(검은 발톱) 이유를 토박스 여유 공간, 양말 앞코 봉제선·수분 팽창, 발톱 손질 각도 관점에서 정리했습니다.]]></description>
+    </item>
+    <item>
+      <title>추워지면 더 아픈 거위발건염(무릎 안쪽 통증): 겨울철 근육 경직과 보온·회복 루틴</title>
+      <link>https://runanalyz.com/articles/pes-anserine-bursitis-cold-weather-knee-pain.html</link>
+      <guid isPermaLink="true">https://runanalyz.com/articles/pes-anserine-bursitis-cold-weather-knee-pain.html</guid>
+      <pubDate>Mon, 23 Nov 2026 09:00:00 +0900</pubDate>
+      <category>부상 회복 · 무릎 내측 &amp; 동계 관리</category>
+      <description><![CDATA[날씨가 추워질수록 무릎 안쪽 아래 거위발건염 통증이 심해지는 이유(근육·점액낭 경직, 보폭 변화)와 겨울 러닝 전후 보온·스트레칭·회복 기준을 정리했습니다.]]></description>
+    </item>
     <item>
       <title>러닝머신·대회 중 심박수 190 급상승: 실제 과부하 vs 스마트워치 케이던스 락 구별법</title>
       <link>https://runanalyz.com/articles/treadmill-race-heart-rate-spike-cadence-lock.html</link>

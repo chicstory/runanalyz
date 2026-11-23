@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>숨은 안 차는데 심박수 210bpm? 달리는데 자꾸 떨어지는 심박수: 워치 오류 vs 부정맥 구별법 | RunAnalyz</title>
+    <meta name="description" content="50~60대 러너가 달릴 때 숨은 안 차는데 워치 심박수만 200~210bpm으로 찍히거나, 반대로 뛰는 도중 심박수가 갑자기 뚝 떨어지는 원인을 분석합니다. 광학 센서(PPG) 오류와 실제 심장 신호 구별법을 정리했습니다.">
+    <link rel="canonical" href="https://runanalyz.com/articles/senior-runner-high-heart-rate-210-or-sudden-drop-ppg-guide.html">
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QREC5DVG9M"></script>
+    <script>
+        (function(){var p=new URLSearchParams(location.search).get('exclude_me');if(p==='1')localStorage.setItem('ra_exclude_ga','1');else if(p==='0')localStorage.removeItem('ra_exclude_ga');if(localStorage.getItem('ra_exclude_ga')==='1')window['ga-disable-G-QREC5DVG9M']=true;})();
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-QREC5DVG9M');
+    </script>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1876940323402065" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand">
+                <a href="../index.html" style="text-decoration:none; display:flex; align-items:center; gap:10px;">
+                    <span class="brand-logo">⚡</span>
+                    <div class="brand-text">
+                        <span class="brand-name">RunAnalyz</span>
+                        <span class="brand-tagline">러너를 위한 실전 러닝 아카이브</span>
+                    </div>
+                </a>
+            </div>
+            <nav class="header-nav-links">
+                <a href="../index.html" class="header-nav-link">러닝 분석 도구</a>
+                <a href="../index.html?view=articles" class="header-nav-link active">러닝 사이언스</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav style="font-size: 0.85rem; color: var(--text-tertiary); margin-bottom: 20px;">
+            <a href="../index.html" style="color: var(--primary-blue); text-decoration: none;">홈</a> &gt;
+            <a href="../index.html?view=articles" style="color: var(--primary-blue); text-decoration: none;">러닝 사이언스</a> &gt;
+            <span>이상 심박수 210·급락 구별</span>
+        </nav>
+
+        <article class="card article-detail">
+            <header class="article-header">
+                <span class="article-tag">심박 데이터 · 시니어 &amp; 광학 센서</span>
+                <h1>숨은 안 차는데 심박수 210bpm? 달리는데 자꾸 떨어지는 심박수: 워치 오류 vs 부정맥 구별법</h1>
+                <div class="article-meta">
+                    <span>읽는 시간 4분</span> • <span>PPG 센서 오작동 &amp; 자가 맥박 검증</span>
+                </div>
+            </header>
+
+            <div class="article-body">
+                <p>
+                    달리는 중 <strong>호흡은 편안하고 옆 사람과 대화도 가능한데 스마트워치 심박수만 200~210bpm</strong>으로 찍히거나, 반대로 페이스를 유지하며 뛰는데 <strong>심박수가 갑자기 140대에서 90~100대로 뚝 떨어지는 현상</strong>을 겪는 분들이 많습니다. 특히 50~60대 러너라면 심장 문제인지 워치 오류인지 덜컥 겁이 날 수밖에 없습니다.
+                </p>
+
+                <h2>1. 숨은 안 차는데 200~210bpm? 두 가지 흔한 원인</h2>
+                <ul>
+                    <li><strong>이중 카운팅 &amp; 케이던스 락:</strong> 손목 광학 심박계(PPG)는 팔 흔들림 진동과 맥박 파형을 혼동해 실제 심박(예: 105bpm)을 2배로 계산(210bpm)하거나, 빠른 발걸음 수(180~200 spm)와 노이즈가 겹쳐 200대 숫자를 띄우기도 합니다.</li>
+                    <li><strong>실제 빈맥(SVT·심방세동) 가능성:</strong> 아주 드물게는 센서 오류가 아니라 심장 전기 신호가 갑자기 빨라지는 발작성 빈맥일 수도 있습니다. 이 경우에도 초기나 짧은 발작에서는 "숨이 많이 차기 전에 가슴이 두근거리는 느낌"만 먼저 올 수 있어 자가 확인이 중요합니다.</li>
+                </ul>
+
+                <h2>2. 달리는데 심박수가 자꾸 뚝 떨어지는 이유</h2>
+                <ul>
+                    <li><strong>추운 날씨와 말초 혈관 수축:</strong> 기온이 낮을수록 손목 모세혈관이 수축해 피부 혈류량이 줄어듭니다. 광학 센서가 반사광을 제대로 읽지 못하면 실제 심박의 절반만 인식해 150bpm → 80~95bpm으로 급락한 것처럼 기록됩니다.</li>
+                    <li><strong>워치 밴드 유격 &amp; 건조한 피부:</strong> 겨울철 건조한 피부 위에서 워치가 미세하게 흔들리면 센서와 피부 사이에 빛이 새어 신호가 자주 끊깁니다.</li>
+                </ul>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>확인 항목</th>
+                            <th>스마트워치 센서 오류 (PPG)</th>
+                            <th>실제 심장 이상 의심 (확인 필요)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>15초 손목/목 맥박 직접 측정</td>
+                            <td>15초간 30~38회(분당 120~152회)로 <strong>규칙적이고 정상</strong></td>
+                            <td>워치처럼 분당 180~200회 이상 매우 빠르거나 <strong>박동이 불규칙함</strong></td>
+                        </tr>
+                        <tr>
+                            <td>동반 증상</td>
+                            <td>숨이 편안하고 어지럼증·가슴 답답함이 전혀 없음</td>
+                            <td>가슴 두근거림(펄떡거림), 흉통, 어지럼증, 갑작스러운 힘 빠짐</td>
+                        </tr>
+                        <tr>
+                            <td>발생 환경</td>
+                            <td>추운 날 초반 10분, 건조한 피부, 헐거운 스트랩 착용 시</td>
+                            <td>기온·스트랩과 무관하게 특정 구간마다 반복 발생</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2>3. 오류를 줄이는 3단계 실전 세팅</h2>
+                <ol>
+                    <li><strong>15초 경동맥 교차 검증:</strong> 이상 수치가 뜨면 잠시 속도를 줄이거나 멈춘 뒤, 검지와 중지로 목 옆(경동맥)을 15초 동안 세어 × 4를 해보세요. 워치 숫자와 20bpm 이상 차이 난다면 100% 워치 오류입니다.</li>
+                    <li><strong>워치 위치 올리고 한 칸 조이기:</strong> 손목뼈(복사뼈) 위쪽 1~2cm 살집이 있는 부위에 손가락이 들어가지 않을 정도로 단단히 채우면 추위 속 신호 드롭아웃과 210bpm 튐 현상이 크게 줄어듭니다.</li>
+                    <li><strong>겨울 장거리·연령대 러너는 가슴 스트랩(ECG) 고려:</strong> 50~60대 이상에서 심박 존(Zone 2)을 정확히 관리하며 안전하게 달리고 싶다면, 빛 대신 미세 심전도를 읽는 가슴 스트랩(HRM)이 가장 정확합니다.</li>
+                </ol>
+
+                <div class="callout-box">
+                    <strong>진료가 필요한 기준:</strong> 손으로 잰 실제 맥박이 불규칙하게 건너뛰거나, 안정 시 또는 가벼운 조깅 중에도 실제로 분당 180회 이상 뛰며 어지럼·가슴 답답함이 동반된다면 순환기내과에서 심전도(홀터 검사)를 받아보시길 권장합니다.
+                </div>
+            </div>
+
+            <div class="article-memo-section" id="article-memo-root">
+                <div class="memo-header">
+                    <div class="memo-title-group">
+                        <h3 class="memo-title">러너 실전 메모 &amp; 질문 남기기</h3>
+                        <p class="memo-subtitle">워치 심박수 오류나 심박 측정 경험을 남겨보세요.</p>
+                    </div>
+                    <span class="memo-count-badge" id="memo-count-badge">0개의 메모</span>
+                </div>
+                <div class="memo-list" id="memo-list"></div>
+                <form class="memo-form" id="memo-form">
+                    <div class="memo-form-row">
+                        <input type="text" id="memo-author" class="memo-input" placeholder="닉네임 (예: 시니어러너)" required maxlength="20">
+                    </div>
+                    <textarea id="memo-content" class="memo-textarea" placeholder="워치 심박수가 갑자기 튀거나 떨어졌던 경험을 공유해 주세요..." required maxlength="500"></textarea>
+                    <div class="memo-captcha-row">
+                        <div class="memo-captcha-box">
+                            <span id="captcha-question">1 + 2 = ?</span>
+                            <input type="number" id="captcha-answer" class="memo-captcha-input" required placeholder="정답">
+                        </div>
+                        <button type="submit" class="memo-submit-btn">메모 등록하기</button>
+                    </div>
+                    <div class="memo-notice">※ 스팸 방지를 위해 간단한 덧셈을 입력해주세요. (10초 쿨다운 • 브라우저 영구 보존)</div>
+                </form>
+            </div>
+
+            <div class="article-cta-tool">
+                <h3>내 연령과 안정시 심박수에 맞는 안전 심박 존을 계산해 볼까요?</h3>
+                <p>카보넨(Karvonen) 공식으로 내 최대·안정시 심박수 기반 Zone 1~5 구간을 정확히 산출해 드립니다.</p>
+                <a href="../index.html?sub=hr" class="article-cta-btn">내 심박 존(Zone 1~5) 계산하기 ›</a>
+            </div>
+        </article>
+    </main>
+
+    <footer class="app-footer" style="text-align:center; padding:24px 0; border-top:1px solid var(--border-light); margin-top:40px;">
+        <div class="footer-links" style="margin-bottom: 8px;">
+            <a href="../about.html" style="color: var(--text-secondary); text-decoration: none; margin: 0 8px; font-size: 0.82rem; font-weight: 700;">서비스 소개</a> •
+            <a href="../privacy.html" style="color: var(--text-secondary); text-decoration: none; margin: 0 8px; font-size: 0.82rem; font-weight: 700;">개인정보처리방침</a> •
+            <a href="../terms.html" style="color: var(--text-secondary); text-decoration: none; margin: 0 8px; font-size: 0.82rem; font-weight: 700;">이용약관</a>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin:0;">© 2026 RunAnalyz. 직접 달리며 기록한 러너의 실전 과학 노트.</p>
+    </footer>
+    <script src="memo.js"></script>
+</body>
+
+</html>
