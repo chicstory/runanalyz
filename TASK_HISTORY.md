@@ -2,6 +2,15 @@
 
 ---
 
+## [2026-11-25] 🔍 서치어드바이저 TOP 30 기반 신규 아티클 6편 발행 & 기존 2편 CTR 개선
+- **요청사항**: 네이버 서치어드바이저 TOP 30 키워드를 기존 콘텐츠와 비교해 미개척 키워드 1~4순위 아티클을 작성하고, 노출 대비 CTR이 낮은 기존 글(`야소800`, `비골건강화운동법`)의 메타 태그 개선.
+- **수정한 내용**:
+  - 신규 아티클 6편 발행 (`sub-330-marathon-training-pace-strategy.html`, `marathon-race-weight-performance-vs-risk.html`, `10km-race-heart-rate-pacing-strategy.html`, `peroneal-tendonitis-strengthening-massage-routine.html`, `straight-leg-raise-one-side-tightness-hamstring-vs-sciatica.html`, `knee-burning-stinging-pain-running-causes.html`) 및 `index.html`(#articleGrid Card 147~152)·`sitemap.xml` 등록.
+  - 기존 `yasso-800s-marathon-predictor.html`·`peroneal-tendonitis-outer-ankle-pain-running.html` `<title>`/`meta description` 앞부분에 검색 유입 키워드(`야소 800(야소800)`, `장비골건염·비골건 강화 운동법`) 전면 배치.
+- **앞으로 지킬 규칙**: 신규 아티클 발행 시 `index.html` 카드, `sitemap.xml`, `memo.js`, GA4(`G-QREC5DVG9M`), `.table-wrap` 모바일 래퍼를 누락 없이 일괄 검증한다.
+
+---
+
 ## [2026-11-21] 📱 모바일 가독성 개선 & GA4/AEO 정리
 - **요청사항**: 모바일 헤더/서브탭 줄바꿈·이모지 정리, 내 접속 제외 스위치, `llms.txt` 최신화.
 - **수정한 내용**:

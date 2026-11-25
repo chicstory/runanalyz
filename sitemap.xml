@@ -922,5 +922,42 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
+  <!-- 6 New Search-Advisor Keyword Articles (2026-11-25) -->
+  <url>
+    <loc>https://runanalyz.com/articles/sub-330-marathon-training-pace-strategy.html</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://runanalyz.com/articles/marathon-race-weight-performance-vs-risk.html</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://runanalyz.com/articles/10km-race-heart-rate-pacing-strategy.html</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://runanalyz.com/articles/peroneal-tendonitis-strengthening-massage-routine.html</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://runanalyz.com/articles/straight-leg-raise-one-side-tightness-hamstring-vs-sciatica.html</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://runanalyz.com/articles/knee-burning-stinging-pain-running-causes.html</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
 </urlset>
 
