@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>러닝 부상·통증 부위 진단맵 — 어디가 아픈가요? | RunAnalyz</title>
+    <meta name="description" content="무릎, 정강이, 아킬레스건, 발목, 발바닥 등 달리기 중 아픈 부위를 클릭하면 의심 질환, 신호등 휴식 기준, 관련 러닝 사이언스 아티클을 1초 만에 확인할 수 있습니다.">
+    <link rel="canonical" href="https://runanalyz.com/injury.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="러닝 부상·통증 부위 진단맵 | RunAnalyz">
+    <meta property="og:description" content="아픈 부위를 클릭해 의심 부상과 오늘 뛰어도 되는지(신호등 기준), 맞춤 재활 런로그를 바로 확인하세요.">
+    <meta property="og:url" content="https://runanalyz.com/injury.html">
+
+    <!-- Google Tag (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QREC5DVG9M"></script>
+    <script>
+        (function(){var p=new URLSearchParams(location.search).get('exclude_me');if(p==='1')localStorage.setItem('ra_exclude_ga','1');else if(p==='0')localStorage.removeItem('ra_exclude_ga');if(localStorage.getItem('ra_exclude_ga')==='1')window['ga-disable-G-QREC5DVG9M']=true;})();
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-QREC5DVG9M');
+    </script>
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1876940323402065" crossorigin="anonymous"></script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩺</text></svg>">
+
+    <!-- Fonts & Shared Clean Light Styles -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .injury-container {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 20px 16px 80px;
+        }
+
+        .injury-hero {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 26px 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .injury-badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .injury-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: #EFF6FF;
+            color: var(--primary-blue);
+        }
+
+        .injury-badge-muted {
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+        }
+
+        .injury-title {
+            font-size: clamp(1.35rem, 1rem + 1.5vw, 1.95rem);
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.3;
+            margin-bottom: 10px;
+        }
+
+        .injury-desc {
+            font-size: 0.94rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .injury-disclaimer {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            background: #F8FAFC;
+            border: 1px solid var(--border-light);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* 2-Column Main Workspace */
+        .injury-workspace {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 820px) {
+            .injury-workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .map-card,
+        .detail-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (max-width: 420px) {
+            .injury-hero,
+            .map-card,
+            .detail-card {
+                padding: 16px;
+            }
+        }
+
+        /* Single-Row Accessible Tablist (modern-web-guidance) */
+        .view-tablist {
+            display: flex;
+            gap: 4px;
+            border-bottom: 1px solid var(--border-light);
+            overflow-x: auto;
+            scrollbar-width: none;
+            margin-bottom: 16px;
+        }
+
+        .view-tablist::-webkit-scrollbar {
+            display: none;
+        }
+
+        .view-tab {
+            position: relative;
+            flex: none;
+            background: transparent;
+            border: none;
+            padding: 10px 14px 12px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            min-height: 44px;
+            white-space: nowrap;
+            transition: color 0.15s ease;
+        }
+
+        .view-tab:hover {
+            color: var(--text-primary);
+        }
+
+        .view-tab[aria-selected="true"] {
+            color: var(--primary-blue);
+        }
+
+        .view-tab[aria-selected="true"]::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0;
+            border-block-end: 3px solid var(--primary-blue);
+        }
+
+        .svg-panel-wrap {
+            background: #F8FAFC;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 14px 10px;
+            aspect-ratio: 4 / 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .svg-panel-wrap svg {
+            width: 100%;
+            height: 100%;
+            max-height: 410px;
+            display: block;
+            user-select: none;
+        }
+
+        /* SVG Hotspot Styles */
+        .hotspot-btn {
+            cursor: pointer;
+            outline: none;
+        }
+
+        .hotspot-hit {
+            fill: transparent;
+        }
+
+        .hotspot-ring {
+            fill: rgba(49, 130, 246, 0.16);
+            stroke: #3182F6;
+            stroke-width: 2;
+            transition: all 0.18s ease;
+        }
+
+        .hotspot-dot {
+            fill: #3182F6;
+            transition: all 0.18s ease;
+        }
+
+        .hotspot-label-bg {
+            fill: #FFFFFF;
+            stroke: #CBD5E1;
+            stroke-width: 1;
+            transition: all 0.18s ease;
+        }
+
+        .hotspot-label-text {
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 700;
+            fill: #334155;
+            pointer-events: none;
+        }
+
+        .hotspot-btn:hover .hotspot-ring,
+        .hotspot-btn:focus-visible .hotspot-ring {
+            fill: rgba(49, 130, 246, 0.28);
+            stroke-width: 2.5;
+        }
+
+        .hotspot-btn.is-active .hotspot-ring {
+            fill: rgba(255, 94, 58, 0.22);
+            stroke: #FF5E3A;
+            stroke-width: 2.8;
+        }
+
+        .hotspot-btn.is-active .hotspot-dot {
+            fill: #FF5E3A;
+        }
+
+        .hotspot-btn.is-active .hotspot-label-bg {
+            fill: #FF5E3A;
+            stroke: #FF5E3A;
+        }
+
+        .hotspot-btn.is-active .hotspot-label-text {
+            fill: #FFFFFF;
+        }
+
+        /* Quick Pill Selector below SVG */
+        .quick-parts-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin: 14px 0 8px;
+        }
+
+        .quick-parts-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .part-chip {
+            border: 1px solid var(--border-light);
+            background: var(--bg-surface);
+            color: var(--text-secondary);
+            border-radius: var(--radius-full);
+            padding: 8px 13px;
+            min-height: 38px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .part-chip:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .part-chip.is-active {
+            background: #EFF6FF;
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .part-chip:active {
+            transform: scale(0.98);
+        }
+
+        /* Detail Panel */
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: 16px;
+        }
+
+        .detail-zone-tag {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            background: #EFF6FF;
+            padding: 3px 10px;
+            border-radius: var(--radius-full);
+            margin-bottom: 6px;
+        }
+
+        .detail-title {
+            font-size: 1.32rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .detail-sub {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .share-part-btn {
+            flex-shrink: 0;
+            border: 1px solid var(--border-light);
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            border-radius: var(--radius-sm);
+            padding: 8px 12px;
+            min-height: 40px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .share-part-btn:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        /* Traffic Light Decision Box */
+        .traffic-box {
+            display: grid;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .traffic-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            border: 1px solid transparent;
+        }
+
+        .traffic-green {
+            background: #ECFDF5;
+            border-color: #A7F3D0;
+            color: #065F46;
+        }
+
+        .traffic-yellow {
+            background: #FFFBEB;
+            border-color: #FDE68A;
+            color: #92400E;
+        }
+
+        .traffic-red {
+            background: #FEF2F2;
+            border-color: #FECACA;
+            color: #991B1B;
+        }
+
+        .traffic-badge {
+            font-weight: 800;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .section-heading {
+            font-size: 0.94rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 18px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Suspected Conditions List */
+        .condition-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .condition-item {
+            background: #F8FAFC;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 13px 14px;
+        }
+
+        .condition-name {
+            font-size: 0.93rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .condition-cue {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        /* Related Articles List */
+        .article-link-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .article-link-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: border-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .article-link-card:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-1px);
+        }
+
+        .article-link-title {
+            font-size: 0.89rem;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .article-link-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 3px;
+        }
+
+        .article-link-arrow {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            flex-shrink: 0;
+        }
+
+        .injury-footer {
+            margin-top: 32px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .injury-footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand">
+                <a href="index.html" style="text-decoration:none; display:flex; align-items:center; gap:8px;">
+                    <span class="brand-logo">⚡</span>
+                    <div class="brand-text">
+                        <span class="brand-name">RunAnalyz</span>
+                        <span class="brand-tagline">러너를 위한 실전 러닝 아카이브</span>
+                    </div>
+                </a>
+            </div>
+            <nav class="header-nav-links" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; font-size:0.85rem; font-weight:700;">
+                <a href="injury.html" class="header-nav-link" style="color:var(--primary-blue); text-decoration:none;">부상 진단맵</a>
+                <a href="shoes.html" class="header-nav-link" style="color:var(--text-secondary); text-decoration:none;">러닝화 비교</a>
+                <a href="index.html" class="header-nav-link" style="color:var(--text-secondary); text-decoration:none;">계산기</a>
+                <a href="index.html?view=articles" class="header-nav-link" style="color:var(--text-secondary); text-decoration:none;">런로그</a>
+                <a href="about.html" class="header-nav-link" style="color:var(--text-secondary); text-decoration:none;">소개 &amp; 출처</a>
+                <a href="privacy.html" class="header-nav-link" style="color:var(--text-tertiary); text-decoration:none;">정책</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="injury-container">
+        <section class="injury-hero">
+            <div class="injury-badge-row">
+                <span class="injury-badge">부상·통증 부위 진단맵</span>
+                <span class="injury-badge injury-badge-muted">하체 12개 부위 · 런로그 30+편 연동</span>
+            </div>
+            <h1 class="injury-title">어디가 아픈가요? 부위별 러닝 부상 1초 진단</h1>
+            <p class="injury-desc">
+                달리기 중 통증이 올라온 부위를 그림에서 클릭해 보세요. <strong>의심 질환 구분 포인트, 오늘 뛰어도 되는지(신호등 기준), 관련 재활 런로그</strong>를 바로 연결해 드립니다.
+            </p>
+            <div class="injury-disclaimer">
+                본 진단맵은 공개된 스포츠의학 자료와 실전 러닝 아카이브를 바탕으로 한 참고용 가이드입니다. <strong>부종·열감·체중 부하 불가·휴식 시에도 찌르는 통증</strong>이 있다면 즉시 달리기를 중단하고 전문의 진료를 받으세요.
+            </div>
+        </section>
+
+        <section class="injury-workspace" aria-label="하체 부상 진단 워크스페이스">
+            <!-- Left: Interactive SVG Map -->
+            <div class="map-card">
+                <div class="view-tablist" role="tablist" aria-label="신체 부위 보기 전환">
+                    <button type="button" class="view-tab" role="tab" id="tab-front" aria-selected="true" data-view-tab="front">하체 전면</button>
+                    <button type="button" class="view-tab" role="tab" id="tab-back" aria-selected="false" data-view-tab="back">하체 후면</button>
+                    <button type="button" class="view-tab" role="tab" id="tab-foot" aria-selected="false" data-view-tab="foot">발·발목 확대</button>
+                </div>
+
+                <!-- Panel 1: 하체 전면 -->
+                <div role="tabpanel" id="panel-front" aria-labelledby="tab-front" tabindex="0">
+                    <div class="svg-panel-wrap">
+                        <svg viewBox="0 0 320 400" role="img" aria-label="하체 전면 통증 부위 선택 지도">
+                            <!-- Body Silhouette (Front Lower Body) -->
+                            <g fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round">
+                                <!-- Pelvis / Waist -->
+                                <path d="M98,28 Q160,20 222,28 L232,88 Q234,116 218,130 L166,134 L160,122 L154,134 L102,130 Q86,116 88,88 Z" />
+                                <!-- Left Leg (viewer left = right leg) -->
+                                <path d="M96,126 L154,132 L148,225 L142,326 L146,356 Q146,374 126,376 Q104,376 106,356 L112,324 L102,225 Z" />
+                                <!-- Right Leg (viewer right = left leg) -->
+                                <path d="M166,132 L224,126 L218,225 L208,324 L214,356 Q216,376 194,376 Q174,374 174,356 L178,326 L172,225 Z" />
+                            </g>
+                            <!-- Anatomical Guide Lines -->
+                            <g stroke="#CBD5E1" stroke-width="1.5" fill="none" stroke-dasharray="4 3">
+                                <ellipse cx="126" cy="222" rx="16" ry="13" />
+                                <ellipse cx="194" cy="222" rx="16" ry="13" />
+                                <line x1="160" y1="30" x2="160" y2="120" />
+                            </g>
+
+                            <!-- Hotspot: 고관절·사타구니 -->
+                            <g class="hotspot-btn" data-part="hip" tabindex="0" role="button" aria-label="고관절 및 사타구니 선택">
+                                <circle class="hotspot-hit" cx="98" cy="108" r="26" />
+                                <circle class="hotspot-ring" cx="98" cy="108" r="14" />
+                                <circle class="hotspot-dot" cx="98" cy="108" r="5" />
+                                <rect class="hotspot-label-bg" x="18" y="96" width="64" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="50" y="111" text-anchor="middle">고관절</text>
+                            </g>
+
+                            <!-- Hotspot: 허벅지 앞·안쪽 -->
+                            <g class="hotspot-btn" data-part="thigh-front" tabindex="0" role="button" aria-label="허벅지 앞 및 안쪽 선택">
+                                <circle class="hotspot-hit" cx="196" cy="168" r="26" />
+                                <circle class="hotspot-ring" cx="196" cy="168" r="14" />
+                                <circle class="hotspot-dot" cx="196" cy="168" r="5" />
+                                <rect class="hotspot-label-bg" x="224" y="156" width="76" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="262" y="171" text-anchor="middle">허벅지 앞</text>
+                            </g>
+
+                            <!-- Hotspot: 무릎 (앞/안/바깥) -->
+                            <g class="hotspot-btn is-active" data-part="knee" tabindex="0" role="button" aria-label="무릎 통증 선택">
+                                <circle class="hotspot-hit" cx="126" cy="222" r="28" />
+                                <circle class="hotspot-ring" cx="126" cy="222" r="16" />
+                                <circle class="hotspot-dot" cx="126" cy="222" r="6" />
+                                <rect class="hotspot-label-bg" x="18" y="211" width="84" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="60" y="226" text-anchor="middle">무릎 앞·옆·안</text>
+                            </g>
+
+                            <!-- Hotspot: 정강이 -->
+                            <g class="hotspot-btn" data-part="shin" tabindex="0" role="button" aria-label="정강이 통증 선택">
+                                <circle class="hotspot-hit" cx="192" cy="285" r="26" />
+                                <circle class="hotspot-ring" cx="192" cy="285" r="14" />
+                                <circle class="hotspot-dot" cx="192" cy="285" r="5" />
+                                <rect class="hotspot-label-bg" x="224" y="274" width="66" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="257" y="289" text-anchor="middle">정강이</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Panel 2: 하체 후면 -->
+                <div role="tabpanel" id="panel-back" aria-labelledby="tab-back" hidden>
+                    <div class="svg-panel-wrap">
+                        <svg viewBox="0 0 320 400" role="img" aria-label="하체 후면 통증 부위 선택 지도">
+                            <!-- Body Silhouette (Back Lower Body) -->
+                            <g fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round">
+                                <!-- Glutes -->
+                                <path d="M98,28 Q160,22 222,28 L232,96 Q230,132 166,132 L160,118 L154,132 Q90,132 88,96 Z" />
+                                <!-- Left Leg Back -->
+                                <path d="M96,126 L154,132 L148,220 Q152,265 142,300 L138,348 Q138,372 124,372 Q110,372 110,348 L108,300 Q98,265 102,220 Z" />
+                                <!-- Right Leg Back -->
+                                <path d="M166,132 L224,126 L218,220 Q222,265 212,300 L210,348 Q210,372 196,372 Q182,372 182,348 L178,300 Q168,265 172,220 Z" />
+                            </g>
+                            <!-- Anatomical Guide Lines -->
+                            <g stroke="#CBD5E1" stroke-width="1.5" fill="none">
+                                <path d="M100,115 Q128,125 154,112" />
+                                <path d="M166,112 Q192,125 220,115" />
+                                <line x1="124" y1="310" x2="124" y2="358" stroke-width="4" stroke="#94A3B8" stroke-linecap="round" />
+                                <line x1="196" y1="310" x2="196" y2="358" stroke-width="4" stroke="#94A3B8" stroke-linecap="round" />
+                            </g>
+
+                            <!-- Hotspot: 엉덩이·이상근 -->
+                            <g class="hotspot-btn" data-part="glute" tabindex="0" role="button" aria-label="엉덩이 및 이상근 선택">
+                                <circle class="hotspot-hit" cx="122" cy="86" r="26" />
+                                <circle class="hotspot-ring" cx="122" cy="86" r="14" />
+                                <circle class="hotspot-dot" cx="122" cy="86" r="5" />
+                                <rect class="hotspot-label-bg" x="14" y="75" width="84" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="56" y="90" text-anchor="middle">엉덩이·이상근</text>
+                            </g>
+
+                            <!-- Hotspot: 햄스트링 -->
+                            <g class="hotspot-btn" data-part="hamstring" tabindex="0" role="button" aria-label="햄스트링 선택">
+                                <circle class="hotspot-hit" cx="196" cy="172" r="26" />
+                                <circle class="hotspot-ring" cx="196" cy="172" r="14" />
+                                <circle class="hotspot-dot" cx="196" cy="172" r="5" />
+                                <rect class="hotspot-label-bg" x="224" y="161" width="74" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="261" y="176" text-anchor="middle">햄스트링</text>
+                            </g>
+
+                            <!-- Hotspot: 종아리 -->
+                            <g class="hotspot-btn" data-part="calf" tabindex="0" role="button" aria-label="종아리 선택">
+                                <circle class="hotspot-hit" cx="124" cy="264" r="26" />
+                                <circle class="hotspot-ring" cx="124" cy="264" r="14" />
+                                <circle class="hotspot-dot" cx="124" cy="264" r="5" />
+                                <rect class="hotspot-label-bg" x="18" y="253" width="68" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="52" y="268" text-anchor="middle">종아리</text>
+                            </g>
+
+                            <!-- Hotspot: 아킬레스건 -->
+                            <g class="hotspot-btn" data-part="achilles" tabindex="0" role="button" aria-label="아킬레스건 선택">
+                                <circle class="hotspot-hit" cx="196" cy="336" r="26" />
+                                <circle class="hotspot-ring" cx="196" cy="336" r="14" />
+                                <circle class="hotspot-dot" cx="196" cy="336" r="5" />
+                                <rect class="hotspot-label-bg" x="222" y="325" width="80" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="262" y="340" text-anchor="middle">아킬레스건</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Panel 3: 발·발목 확대 -->
+                <div role="tabpanel" id="panel-foot" aria-labelledby="tab-foot" hidden>
+                    <div class="svg-panel-wrap">
+                        <svg viewBox="0 0 320 400" role="img" aria-label="발과 발목 확대 통증 부위 선택 지도">
+                            <!-- Side Ankle + Foot Outline (Top Half) -->
+                            <text x="20" y="26" font-size="11" font-weight="700" fill="#64748B">발목 측면 / 아치</text>
+                            <path d="M98,42 L148,42 L146,120 Q152,144 195,158 Q242,172 260,184 Q266,198 242,202 L96,202 Q74,200 76,178 Q82,155 92,130 Z"
+                                  fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round" />
+                            <!-- Lateral Malleolus (Ankle bone) -->
+                            <circle cx="114" cy="144" r="13" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 2" />
+
+                            <!-- Hotspot: 발목 바깥쪽 (비골건) -->
+                            <g class="hotspot-btn" data-part="ankle-outer" tabindex="0" role="button" aria-label="발목 바깥쪽 비골건 선택">
+                                <circle class="hotspot-hit" cx="114" cy="156" r="24" />
+                                <circle class="hotspot-ring" cx="114" cy="156" r="13" />
+                                <circle class="hotspot-dot" cx="114" cy="156" r="5" />
+                                <rect class="hotspot-label-bg" x="158" y="64" width="112" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="214" y="79" text-anchor="middle">발목 바깥쪽(비골건)</text>
+                                <line x1="158" y1="80" x2="125" y2="146" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2" />
+                            </g>
+
+                            <!-- Hotspot: 발 안쪽 아치 (후경골건) -->
+                            <g class="hotspot-btn" data-part="foot-arch" tabindex="0" role="button" aria-label="발 안쪽 아치 선택">
+                                <circle class="hotspot-hit" cx="164" cy="184" r="24" />
+                                <circle class="hotspot-ring" cx="164" cy="184" r="13" />
+                                <circle class="hotspot-dot" cx="164" cy="184" r="5" />
+                                <rect class="hotspot-label-bg" x="178" y="114" width="110" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="233" y="129" text-anchor="middle">발 안쪽·아치</text>
+                                <line x1="205" y1="136" x2="172" y2="174" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2" />
+                            </g>
+
+                            <!-- Sole / Plantar View (Bottom Half) -->
+                            <text x="20" y="236" font-size="11" font-weight="700" fill="#64748B">발바닥 / 발볼·발가락</text>
+                            <path d="M56,314 Q54,282 95,274 Q145,266 196,262 Q245,256 266,274 Q282,292 272,322 Q256,350 202,354 Q150,352 104,348 Q58,344 56,314 Z"
+                                  fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round" />
+
+                            <!-- Hotspot: 발바닥·뒤꿈치 (족저근막) -->
+                            <g class="hotspot-btn" data-part="foot-sole" tabindex="0" role="button" aria-label="발바닥 및 뒤꿈치 선택">
+                                <circle class="hotspot-hit" cx="106" cy="312" r="24" />
+                                <circle class="hotspot-ring" cx="106" cy="312" r="13" />
+                                <circle class="hotspot-dot" cx="106" cy="312" r="5" />
+                                <rect class="hotspot-label-bg" x="48" y="364" width="106" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="101" y="379" text-anchor="middle">발바닥·뒤꿈치</text>
+                            </g>
+
+                            <!-- Hotspot: 발볼·발가락·발톱 -->
+                            <g class="hotspot-btn" data-part="foot-toes" tabindex="0" role="button" aria-label="발볼 및 발가락 발톱 선택">
+                                <circle class="hotspot-hit" cx="236" cy="300" r="24" />
+                                <circle class="hotspot-ring" cx="236" cy="300" r="13" />
+                                <circle class="hotspot-dot" cx="236" cy="300" r="5" />
+                                <rect class="hotspot-label-bg" x="182" y="364" width="112" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="238" y="379" text-anchor="middle">발볼·발가락·발톱</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="quick-parts-label">빠른 부위 선택 (모바일 터치용)</div>
+                <div class="quick-parts-grid" id="quick-parts-grid"></div>
+            </div>
+
+            <!-- Right: Live Diagnosis & Linked Articles -->
+            <div class="detail-card" id="detail-card" aria-live="polite">
+                <div class="detail-header">
+                    <div>
+                        <span class="detail-zone-tag" id="detail-zone-tag">하체 전면</span>
+                        <h2 class="detail-title" id="detail-title">무릎 (앞쪽·바깥쪽·안쪽)</h2>
+                        <p class="detail-sub" id="detail-sub">러너 부상의 가장 흔한 부위 — 통증 위치에 따라 원인이 완전히 다릅니다.</p>
+                    </div>
+                    <button type="button" class="share-part-btn" id="share-part-btn">링크 복사</button>
+                </div>
+
+                <div class="traffic-box" id="traffic-box"></div>
+
+                <h3 class="section-heading">의심 질환 &amp; 구분 포인트</h3>
+                <div class="condition-list" id="condition-list"></div>
+
+                <h3 class="section-heading">관련 런로그 정밀 가이드</h3>
+                <div class="article-link-list" id="article-link-list"></div>
+            </div>
+        </section>
+
+        <footer class="injury-footer">
+            <p>© 2026 <a href="index.html">RunAnalyz</a> · <a href="shoes.html">러닝화 비교</a> · <a href="about.html">소개 &amp; 출처</a> · <a href="privacy.html">개인정보처리방침</a></p>
+        </footer>
+    </main>
+
+    <script>
+        (function () {
+            const INJURY_DATA = {
+                'knee': {
+                    view: 'front',
+                    viewLabel: '하체 전면',
+                    chipLabel: '무릎 앞·옆·안',
+                    title: '무릎 (앞쪽 · 바깥쪽 · 안쪽)',
+                    sub: '러너 부상 1순위 — 통증이 시작되는 정확한 위치와 타이밍으로 원인을 좁힐 수 있습니다.',
+                    traffic: {
+                        green: '준비운동 후 통증이 풀리고, 다음 날 아침 계단 내려갈 때 시큰거림이 없다면 가벼운 Zone 2 조깅 가능.',
+                        yellow: '3~5km 이후 바깥쪽·앞쪽이 당기기 시작하면 즉시 걷기 전환, 내리막·스피드 훈련은 1주 중단.',
+                        red: '무릎이 붓거나, 계단을 내려갈 수 없을 정도로 찌르고, 관절이 잠기는 느낌이 들면 즉시 중단 및 진료.'
+                    },
+                    conditions: [
+                        {
+                            name: '장경인대 증후군 (ITBS) — 무릎 바깥쪽',
+                            cue: '달리기 시작 3~5km쯤 지난 뒤 무릎 바깥쪽 뼈 돌출부가 칼로 찌르듯 아프고, 내리막에서 악화됩니다.'
+                        },
+                        {
+                            name: '슬개대퇴 통증 증후군 (러너스 니) — 무릎 앞·뚜껑 주변',
+                            cue: '계단 내려갈 때, 오래 앉았다 일어날 때(극장 징후) 무릎 앞쪽이 묵직하고 시큰거립니다.'
+                        },
+                        {
+                            name: '거위발 점액낭염 — 무릎 안쪽 아래 3~4cm',
+                            cue: '추운 날이나 웜업 부족 상태에서 무릎 안쪽 아래가 붓고 누르면 압통이 느껴집니다.'
+                        }
+                    ],
+                    articles: [
+                        { tag: '무릎 바깥쪽', title: '장경인대 증후군(ITBS) 원인과 스트레칭·보강 루틴', url: 'articles/itbs-runner-knee-pain.html' },
+                        { tag: '무릎 앞쪽', title: '러너스 니(슬개대퇴통증증후군) 재활과 대퇴사두근 강화', url: 'articles/pfps-patellofemoral-runners-knee-rehab.html' },
+                        { tag: '무릎 안쪽', title: '거위발 점액낭염: 무릎 안쪽 통증 원인과 회복법', url: 'articles/pes-anserine-bursitis-inner-knee-pain.html' },
+                        { tag: '겨울철 무릎', title: '추운 날 무릎 안쪽이 더 시큰거리는 이유 (거위발건염)', url: 'articles/pes-anserine-bursitis-cold-weather-knee-pain.html' },
+                        { tag: '증상 구분', title: '달릴 때 무릎이 타는 듯/찌르는 통증 원인 총정리', url: 'articles/knee-burning-stinging-pain-running-causes.html' }
+                    ]
+                },
+                'shin': {
+                    view: 'front',
+                    viewLabel: '하체 전면',
+                    chipLabel: '정강이',
+                    title: '정강이 (앞쪽 · 안쪽 경골)',
+                    sub: '주간 거리(마일리지)를 급격히 늘렸을 때 가장 먼저 경고등이 켜지는 부위입니다.',
+                    traffic: {
+                        green: '달리기 초반 약간 뻐근하다가 몸이 풀리면 사라지고, 뼈를 눌렀을 때 국소 압통이 없으면 저강도 가능.',
+                        yellow: '정강이 안쪽 10cm 이상 넓게 뻐근하면 거리 30~50% 감량 및 쿠션화 교체·10% 룰 점검.',
+                        red: '한 손가락으로 콕 찍었을 때 특정 한 지점이 자지러지게 아프고, 제자리 콩콩 뛸 때 울리면 피로골절 의심 — 즉시 중단.'
+                    },
+                    conditions: [
+                        {
+                            name: '신스플린트 (내측 경골 스트레스 증후군)',
+                            cue: '정강이 안쪽 뼈를 따라 넓은 범위가 뻐근하게 아픕니다. 초반에 아프다 풀리기도 하지만 방치하면 악화됩니다.'
+                        },
+                        {
+                            name: '경골 피로골절 (Stress Fracture)',
+                            cue: '통증이 넓지 않고 동전 크기 한 지점에 집중되며, 걷거나 밤에 가만히 있어도 욱신거립니다.'
+                        }
+                    ],
+                    articles: [
+                        { tag: '정강이 통증', title: '신스플린트 vs 피로골절 구분법과 회복 프로토콜', url: 'articles/shin-splints-tibial-stress.html' },
+                        { tag: '뼈 리모델링', title: '달리기 휴식일이 뼈와 힘줄을 강하게 만드는 과학 (ACWR)', url: 'articles/bone-remodeling-running-rest-days-tendon-science.html' }
+                    ]
+                },
+                'hip': {
+                    view: 'front',
+                    viewLabel: '하체 전면',
+                    chipLabel: '고관절·사타구니',
+                    title: '고관절 · 사타구니 앞쪽',
+                    sub: '보폭을 무리하게 넓히거나 언덕·스피드 훈련 후 골반 앞쪽이 집히는 느낌이 들 때 점검하세요.',
+                    traffic: {
+                        green: '관절 가동범위 제한이 없고 가벼운 스트레칭 후 편안하다면 짧은 평지 조깅 가능.',
+                        yellow: '무릎을 가슴 쪽으로 당길 때 사타구니 앞이 집히면 보폭을 줄이고 고관절 굴곡근 이완 우선.',
+                        red: '절뚝거림이 생기거나 한 발 서기 시 골반 깊은 곳에서 날카로운 통증이 오면 즉시 중단.'
+                    },
+                    conditions: [
+                        {
+                            name: '고관절 충돌 증후군 (FAI)',
+                            cue: '사타구니 앞쪽(C-사인 부위)이 묵직하거나, 다리를 들어 올릴 때 뼈가 걸리고 집히는 느낌이 듭니다.'
+                        },
+                        {
+                            name: '내전근(사타구니) 염좌',
+                            cue: '방향 전환이나 빠른 페이스 후 허벅지 맨 위 안쪽이 당기고, 양 무릎을 모을 때 통증이 올라옵니다.'
+                        }
+                    ],
+                    articles: [
+                        { tag: '고관절 앞', title: '고관절 충돌 증후군(FAI): 러너의 사타구니 통증 해결법', url: 'articles/fai-hip-impingement-runners-hip-pain.html' },
+                        { tag: '사타구니 안쪽', title: '내전근 염좌와 허벅지 안쪽 통증 회복 가이드', url: 'articles/adductor-groin-strain-inner-thigh-running.html' }
+                    ]
+                },
+                'thigh-front': {
+                    view: 'front',
+                    viewLabel: '하체 전면',
+                    chipLabel: '허벅지 앞·안쪽',
+                    title: '허벅지 (앞쪽 대퇴사두 · 안쪽 내전근)',
+                    sub: '단순 근육통(DOMS)인지, 근섬유 미세 손상(염좌)인지 구분하는 것이 핵심입니다.',
+                    traffic: {
+                        green: '양쪽이 대칭으로 묵직하고 48~72시간 내 서서히 풀린다면 가벼운 리커버리 조깅 가능.',
+                        yellow: '한쪽 허벅지만 팽팽하게 뭉치거나 내리막에서 힘이 빠지면 인터벌 중단 및 2~3일 휴식.',
+                        red: '달리다 "뚝" 하는 느낌과 함께 한쪽 특정 지점이 급격히 아프고 멍이 올라오면 즉시 중단.'
+                    },
+                    conditions: [
+                        {
+                            name: '대퇴사두근 / 대퇴직근 염좌',
+                            cue: '주로 내리막 달리기나 스프린트 후 허벅지 앞쪽 중앙이 찌릿하게 당깁니다.'
+                        },
+                        {
+                            name: '지연성 근육통 (DOMS) vs 건/근육 손상',
+                            cue: 'DOMS는 양쪽 대칭으로 뻐근하며 움직이면 풀리지만, 손상은 한쪽 국소 부위가 날카롭게 아픕니다.'
+                        }
+                    ],
+                    articles: [
+                        { tag: '허벅지 앞', title: '대퇴사두근(대퇴직근) 염좌 원인과 복귀 기준', url: 'articles/quadriceps-strain-rectus-femoris-running.html' },
+                        { tag: '허벅지 안쪽', title: '내전근 염좌와 사타구니 통증 재활 운동', url: 'articles/adductor-groin-strain-inner-thigh-running.html' },
+                        { tag: '근육통 구분', title: '단순 근육통(DOMS) vs 힘줄 부상 10초 구별법', url: 'articles/doms-muscle-soreness-vs-tendon-injury-running.html' }
+                    ]
+                },
+                'glute': {
+                    view: 'back',
+                    viewLabel: '하체 후면',
+                    chipLabel: '엉덩이·이상근',
+                    title: '엉덩이 깊은 곳 · 이상근',
+                    sub: '엉덩이 한쪽이 뻐근하면서 허벅지 뒤로 전기가 통하듯 저린다면 신경 압박을 의심해야 합니다.',
+                    traffic: {
+                        green: '테니스공 마사지 후 뻐근함이 풀리고 다리 저림이 없다면 가벼운 평지 달리기 가능.',
+                        yellow: '오래 앉아 있을 때 엉덩이 깊숙이 묵직하면 폼롤러·이상근 스트레칭 후 2일 휴식.',
+                        red: '엉덩이에서 종아리·발끝까지 저림이나 감각 이상이 내려가면 좌골신경 압박 — 즉시 중단.'
+                    },
+                    conditions: [
+                        {
+                            name: '이상근 증후군 (Piriformis Syndrome)',
+                            cue: '엉덩이 중앙 깊은 곳이 뻐근하고, 오래 앉아 있거나 언덕을 오를 때 통증이 심해집니다.'
+                        },
+                        {
+                            name: '좌골신경 자극 vs 단순 근육 뭉침',
+                            cue: '다리를 곧게 뻗어 올릴 때(SLR) 한쪽만 유독 당기고 발끝까지 저리면 신경성 통증 가능성이 높습니다.'
+                        }
+                    ],
+                    articles: [
+                        { tag: '엉덩이·좌골신경', title: '이상근 증후군과 좌골신경통 러닝 복귀 가이드', url: 'articles/piriformis-syndrome-sciatic-nerve-running.html' },
+                        { tag: '자가 테스트', title: '한쪽 다리만 유독 당길 때: 햄스트링 vs 좌골신경통 구별', url: 'articles/straight-leg-raise-one-side-tightness-hamstring-vs-sciatica.html' }
+                    ]
+                },
+                'hamstring': {
+                    view: 'back',
+                    viewLabel: '하체 후면',
+                    chipLabel: '햄스트링',
+                    title: '허벅지 뒤쪽 (햄스트링)',
+                    sub: '인터벌·전력 질주 중 과신전되거나 둔근(엉덩이)이 일을 안 해 햄스트링이 과부하를 받을 때 옵니다.',
+                    traffic: {
+                        green: '단순 피로감 수준이고 스트레칭 시 찌르는 통증이 없다면 천천히 조깅 가능.',
+                        yellow: '보폭을 크게 내딛을 때 허벅지 뒤가 팽팽히 당기면 스피드 훈련 중단, 둔근 활성화 루틴 우선.',
+                        red: '질주 중 갑작스러운 "뚝" 소리와 함께 걷기 힘들면 햄스트링 파열 — 아이싱 후 진료.'
+                    },
+                    conditions: [
+                        {
+                            name: '근위부 햄스트링 건병증 / 근육 염좌',
+                            cue: '엉덩이 바로 아래(좌골 결절)나 허벅지 뒤 중앙이 묵직하고, 속도를 올릴수록 당깁니다.'
+                        }
+                    ],
+                    articles: [
+                        { tag: '허벅지 뒤', title: '햄스트링 염좌 예방과 둔근(엉덩이) 활성화 루틴', url: 'articles/hamstring-strain-glute-activation-running.html' },
+                        { tag: '원인 감별', title: '한쪽 다리 당김: 햄스트링 단축 vs 신경통 구분하기', url: 'articles/straight-leg-raise-one-side-tightness-hamstring-vs-sciatica.html' }
+                    ]
+                },
+                'calf': {
+                    view: 'back',
+                    viewLabel: '하체 후면',
+                    chipLabel: '종아리',
+                    title: '종아리 (비복근 · 가자미근)',
+                    sub: '카본화 착용, 포어풋 주법 전환, 탈수·전해질 부족 시 종아리 위/아래로 부하가 쏠립니다.',
+                    traffic: {
+                        green: '수분·전해질 보충과 가벼운 마사지 후 뻐근함이 풀리면 짧은 회복주 가능.',
+                        yellow: '종아리 아래쪽(가자미근)이 돌처럼 뭉치면 카본화 대신 데일리 트레이너로 교체 후 휴식.',
+                        red: '종아리 안쪽에서 무언가 끊어지거나 공에 맞은 듯한 느낌(테니스 레그)이 들면 즉시 중단.'
+                    },
+                    conditions: [
+                        {
+                            name: '비복근 경련 / 테니스 레그 (종아리 위쪽)',
+                            cue: '달리기 후반 쥐가 나거나, 급가속 시 종아리 위쪽 안쪽 근육이 찢어지듯 아픕니다.'
+                        },
+                        {
+                            name: '가자미근 피로 / 만성 구획증후군 (종아리 아래쪽)',
+                            cue: '아킬레스건 바로 위 깊은 근육이 15~20분만 뛰어도 터질 듯이 빵빵해지고 발이 저립니다.'
+                        }
+                    ],
+                    articles: [
+                        { tag: '종아리 위쪽', title: '종아리 쥐·테니스 레그(비복근 염좌) 원인과 대처법', url: 'articles/calf-cramp-tennis-leg-gastrocnemius-strain.html' },
+                        { tag: '종아리 아래쪽', title: '가자미근 통증과 만성 구획증후군 완벽 구분', url: 'articles/soleus-pain-compartment-syndrome-running.html' },
+                        { tag: '마라톤 경련', title: '대회 후반 35km 지점 근육 경련(쥐)의 진짜 원인', url: 'articles/jtbc-marathon-35k-suseo-hill-muscle-cramp-neuromuscular.html' }
+                    ]
+                },
+                'achilles': {
+                    view: 'back',
+                    viewLabel: '하체 후면',
+                    chipLabel: '아킬레스건',
+                    title: '아킬레스건 (뒤꿈치 위 힘줄)',
+                    sub: '아침 첫 발을 디딜 때 뻣뻣하고, 힘줄을 손가락으로 잡았을 때 두꺼워졌거나 아프면 신호입니다.',
+                    traffic: {
+                        green: '아침 뻣뻣함이 5분 내 사라지고 달리기 중 통증이 2/10 이하라면 평지 저강도 유지.',
+                        yellow: '힘줄 부위가 뻐근하면 무조건 스트레칭 금지(당기면 악화), 카프레이즈 등 신장성 보강만 수행.',
+                        red: '힘줄이 붓고 삐걱거리는 느낌(염발음)이 나거나 뒤꿈치 뼈 부착부가 심하게 아프면 즉시 휴식.'
+                    },
+                    conditions: [
+                        {
+                            name: '아킬레스 건병증 (중간부 / 부착부)',
+                            cue: '아침 기상 직후 몇 걸음이 유독 뻣뻣하고, 달리다 보면 잠시 풀렸다가 다음 날 더 아파집니다.'
+                        }
+                    ],
+                    articles: [
+                        { tag: '아킬레스건 재활', title: '아킬레스건염 신장성 부하(Eccentric) 재활 프로토콜', url: 'articles/achilles-tendonitis-eccentric-loading.html' },
+                        { tag: '탄성 에너지', title: '아킬레스건의 탄성 반발력과 러닝 경제성 원리', url: 'articles/achilles-tendon-elastic-energy-recoil-running-economy.html' },
+                        { tag: '계단 보강', title: '무릎·아킬레스건 재활을 위한 계단 신장성 훈련법', url: 'articles/runner-stair-eccentric-training-knee-achilles-rehab.html' }
+                    ]
+                },
+                'ankle-outer': {
+                    view: 'foot',
+                    viewLabel: '발·발목 확대',
+                    chipLabel: '발목 바깥쪽',
+                    title: '발목 바깥쪽 (비골건 · 외측 인대)',
+                    sub: '발목 바깥쪽 복숭아뼈 뒤·아래쪽을 따라 당기거나, 발을 안쪽으로 꺾었을 때 통증이 올라옵니다.',
+                    traffic: {
+                        green: '복숭아뼈 뒤 압통이 없고 한 발 균형 잡기(30초)가 흔들림 없이 가능하면 평지 조깅 가능.',
+                        yellow: '굽은 트랙·경사진 도로에서만 시큰거리면 평탄한 직선 코스 + 비골건 마사지·밴드 강화.',
+                        red: '발목을 접질린 직후 붓고 멍이 들었거나 체중을 실을 수 없으면 인대 손상 — 즉시 중단.'
+                    },
+                    conditions: [
+                        {
+                            name: '장비골건염 / 단비골건염',
+                            cue: '바깥쪽 복숭아뼈 뒤쪽 홈을 따라 시큰거리고, 발바닥을 바깥쪽으로 밀 때(외번) 통증이 있습니다.'
+                        },
+                        {
+                            name: '만성 발목 불안정성 (과거 염좌 후유증)',
+                            cue: '울퉁불퉁한 길에서 발목이 자꾸 꺾일 듯 불안하고, 힘줄이 튕기는 느낌이 듭니다.'
+                        }
+                    ],
+                    articles: [
+                        { tag: '발목 바깥쪽', title: '장비골건염: 발목 바깥쪽 통증 원인과 3단계 대처', url: 'articles/peroneal-tendonitis-outer-ankle-pain-running.html' },
+                        { tag: '비골건 보강', title: '장비골건염·비골건 강화 운동법 & 종아리 외측 마사지', url: 'articles/peroneal-tendonitis-strengthening-massage-routine.html' },
+                        { tag: '발목 안정성', title: '발목 염좌 후 만성 불안정성과 고유수용감각 재활', url: 'articles/ankle-sprain-chronic-instability-proprioception-rehab.html' }
+                    ]
+                },
+                'foot-arch': {
+                    view: 'foot',
+                    viewLabel: '발·발목 확대',
+                    chipLabel: '발 안쪽·아치',
+                    title: '발 안쪽 · 아치 (후경골건 · 족근관)',
+                    sub: '평발 성향이거나 쿠션이 주저앉은 신발을 오래 신었을 때 안쪽 복숭아뼈 아래 아치가 무너집니다.',
+                    traffic: {
+                        green: '한 발 까치발 들기가 통증 없이 가능하고 발 저림이 없다면 아치 서포트 신발로 가볍게 가능.',
+                        yellow: '안쪽 복숭아뼈 아래가 욱신거리면 안정화(Stability) 러닝화 또는 인솔 점검 및 수건 집기 운동.',
+                        red: '발 안쪽이 붓고 한 발 까치발 들기 자체가 불가능하거나 발바닥이 저리면 즉시 중단.'
+                    },
+                    conditions: [
+                        {
+                            name: '후경골건염 (안쪽 아치 힘줄)',
+                            cue: '안쪽 복숭아뼈 뒤~아치까지 뻐근하고, 한 발로 뒤꿈치를 들 때 힘이 안 들어가고 아픕니다.'
+                        },
+                        {
+                            name: '족근관 증후군 (발 안쪽 신경 압박)',
+                            cue: '발 안쪽에서 발바닥 쪽으로 찌릿하거나 화끈거리는 저림이 퍼집니다.'
+                        }
+                    ],
+                    articles: [
+                        { tag: '안쪽 아치', title: '후경골건염 vs 족저근막염 정확한 구분법과 대처', url: 'articles/posterior-tibial-tendonitis-vs-plantar-fasciitis-running.html' },
+                        { tag: '발 저림', title: '족근관 증후군: 달릴 때 발이 저리고 화끈거리는 이유', url: 'articles/tarsal-tunnel-syndrome-foot-numbness-running.html' },
+                        { tag: '인솔·아치', title: '러닝화 맞춤 인솔과 아치 서포트 생체역학 가이드', url: 'articles/running-shoe-custom-insoles-arch-support-biomechanics.html' }
+                    ]
+                },
+                'foot-sole': {
+                    view: 'foot',
+                    viewLabel: '발·발목 확대',
+                    chipLabel: '발바닥·뒤꿈치',
+                    title: '발바닥 · 뒤꿈치 (족저근막 · 지방패드)',
+                    sub: '아침에 일어나 첫 발을 디딜 때 찌릿한 통증이 특징입니다.',
+                    traffic: {
+                        green: '아침 첫 발이 살짝 뻐근한 정도이고 달리기 중에는 거의 느껴지지 않으면 회복주 가능.',
+                        yellow: '뒤꿈치 안쪽이나 아치 중앙이 콕콕 쑤시면 맨발 걷기 금지, 회복 슬라이드 착용 및 골프공 마사지.',
+                        red: '뒤꿈치를 바닥에 대기만 해도 멍든 것처럼 욱신거리거나 걷기조차 힘들면 즉시 휴식.'
+                    },
+                    conditions: [
+                        {
+                            name: '족저근막염 (뒤꿈치 앞쪽 안쪽)',
+                            cue: '아침 첫 발 디딜 때 가장 아프고, 조금 걸으면 풀렸다가 장시간 서 있거나 뛴 뒤 다시 아픕니다.'
+                        },
+                        {
+                            name: '뒤꿈치 지방패드 증후군 (뒤꿈치 정중앙)',
+                            cue: '맨발로 딱딱한 바닥을 걸을 때 뒤꿈치 중앙이 멍든 것처럼 깊고 둔하게 아픕니다.'
+                        }
+                    ],
+                    articles: [
+                        { tag: '발바닥 대표', title: '족저근막염 4단계 재활 운동과 러닝 복귀 기준', url: 'articles/plantar-fasciitis-rehab.html' },
+                        { tag: '감별 진단', title: '족저근막염 vs 뒤꿈치 지방패드 증후군 구별하기', url: 'articles/plantar-fasciitis-vs-heel-fat-pad-syndrome.html' },
+                        { tag: '러닝 후 관리', title: '러닝 후 리커버리 슬라이드가 발바닥 압력을 줄이는 원리', url: 'articles/post-run-recovery-slides-plantar-pressure-biomechanics.html' }
+                    ]
+                },
+                'foot-toes': {
+                    view: 'foot',
+                    viewLabel: '발·발목 확대',
+                    chipLabel: '발볼·발가락·발톱',
+                    title: '발볼 · 발가락 · 발톱',
+                    sub: '신발 토박스(앞코) 너비, 힐락 매듭, 양말 마찰 문제로 발생하는 경우가 많습니다.',
+                    traffic: {
+                        green: '가벼운 물집·발톱 멍 수준이라면 양말 교체와 힐락(러너스 루프) 매듭 교정 후 달리기 가능.',
+                        yellow: '3~4번째 발가락 사이가 조이듯 저리면 발볼 넓은 신발(Wide)로 교체하고 압박 줄이기.',
+                        red: '발등/발볼 뼈 한 지점이 붓고 누를 때마다 날카롭게 아프면 중족골 피로골절 의심 — 즉시 중단.'
+                    },
+                    conditions: [
+                        {
+                            name: '중족골 피로골절 vs 모튼 신경종',
+                            cue: '피로골절은 발등 뼈 한 점이 붓고 아프며, 모튼 신경종은 3~4번째 발가락 사이가 돌을 밟은 듯 저립니다.'
+                        },
+                        {
+                            name: '러너스 토 (까만 발톱 · 멍)',
+                            cue: '신발이 너무 작거나 커서 발이 앞으로 밀릴 때 발톱 밑에 피멍이 듭니다. 힐락 매듭으로 해결됩니다.'
+                        }
+                    ],
+                    articles: [
+                        { tag: '발볼·발등', title: '중족골 피로골절 vs 모튼 신경종 완벽 구분', url: 'articles/metatarsal-stress-fracture-vs-morton-neuroma.html' },
+                        { tag: '발톱 멍', title: '까만 발톱(러너스 토) 예방하는 힐락 신발끈 매듭법', url: 'articles/runners-toe-black-toenail-heel-lock-lacing.html' },
+                        { tag: '러닝 양말', title: '물집과 발톱 멍을 막는 러닝 양말 소재·핏 가이드', url: 'articles/running-socks-toenail-bruise-black-nail-fit.html' },
+                        { tag: '신발 사이즈', title: '발 실측 길이와 발볼(2E/4E) 러닝화 사이즈 선택법', url: 'articles/running-shoe-sizing-foot-measurement-width-guide.html' }
+                    ]
+                }
+            };
+
+            const viewTabs = Array.from(document.querySelectorAll('[data-view-tab]'));
+            const panels = {
+                front: document.getElementById('panel-front'),
+                back: document.getElementById('panel-back'),
+                foot: document.getElementById('panel-foot')
+            };
+            const quickGrid = document.getElementById('quick-parts-grid');
+            const hotspots = Array.from(document.querySelectorAll('.hotspot-btn'));
+            const shareBtn = document.getElementById('share-part-btn');
+
+            const els = {
+                zoneTag: document.getElementById('detail-zone-tag'),
+                title: document.getElementById('detail-title'),
+                sub: document.getElementById('detail-sub'),
+                traffic: document.getElementById('traffic-box'),
+                conditions: document.getElementById('condition-list'),
+                articles: document.getElementById('article-link-list')
+            };
+
+            let currentPart = 'knee';
+
+            function renderQuickChips() {
+                quickGrid.innerHTML = Object.entries(INJURY_DATA).map(([key, item]) => (
+                    `<button type="button" class="part-chip${key === currentPart ? ' is-active' : ''}" data-chip-part="${key}">${item.chipLabel}</button>`
+                )).join('');
+
+                quickGrid.querySelectorAll('[data-chip-part]').forEach(btn => {
+                    btn.addEventListener('click', () => selectPart(btn.dataset.chipPart, true));
+                });
+            }
+
+            function switchView(viewKey, focusTab) {
+                viewTabs.forEach(tab => {
+                    const selected = tab.dataset.viewTab === viewKey;
+                    tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+                    if (selected && focusTab) {
+                        tab.focus();
+                    }
+                });
+                Object.entries(panels).forEach(([key, panel]) => {
+                    const active = key === viewKey;
+                    panel.hidden = !active;
+                    if (active) {
+                        panel.setAttribute('tabindex', '0');
+                    } else {
+                        panel.removeAttribute('tabindex');
+                    }
+                });
+            }
+
+            function selectPart(partKey, syncView) {
+                const data = INJURY_DATA[partKey];
+                if (!data) return;
+                currentPart = partKey;
+
+                if (syncView) {
+                    switchView(data.view, false);
+                }
+
+                hotspots.forEach(h => {
+                    h.classList.toggle('is-active', h.dataset.part === partKey);
+                });
+
+                quickGrid.querySelectorAll('[data-chip-part]').forEach(chip => {
+                    chip.classList.toggle('is-active', chip.dataset.chipPart === partKey);
+                });
+
+                els.zoneTag.textContent = data.viewLabel;
+                els.title.textContent = data.title;
+                els.sub.textContent = data.sub;
+
+                els.traffic.innerHTML = `
+                    <div class="traffic-row traffic-green"><span class="traffic-badge">🟢 가능</span><span>${data.traffic.green}</span></div>
+                    <div class="traffic-row traffic-yellow"><span class="traffic-badge">🟡 주의</span><span>${data.traffic.yellow}</span></div>
+                    <div class="traffic-row traffic-red"><span class="traffic-badge">🔴 중단</span><span>${data.traffic.red}</span></div>
+                `;
+
+                els.conditions.innerHTML = data.conditions.map(c => `
+                    <div class="condition-item">
+                        <div class="condition-name">${c.name}</div>
+                        <div class="condition-cue">${c.cue}</div>
+                    </div>
+                `).join('');
+
+                els.articles.innerHTML = data.articles.map(a => `
+                    <a class="article-link-card" href="${a.url}">
+                        <div>
+                            <span class="article-link-tag">${a.tag}</span>
+                            <div class="article-link-title">${a.title}</div>
+                        </div>
+                        <span class="article-link-arrow" aria-hidden="true">→</span>
+                    </a>
+                `).join('');
+
+                const url = new URL(window.location.href);
+                url.searchParams.set('part', partKey);
+                window.history.replaceState({}, '', url.toString());
+            }
+
+            viewTabs.forEach((tab, idx) => {
+                tab.addEventListener('click', () => switchView(tab.dataset.viewTab, false));
+                tab.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        const next = e.key === 'ArrowRight'
+                            ? viewTabs[(idx + 1) % viewTabs.length]
+                            : viewTabs[(idx - 1 + viewTabs.length) % viewTabs.length];
+                        switchView(next.dataset.viewTab, true);
+                    }
+                });
+            });
+
+            hotspots.forEach(h => {
+                h.addEventListener('click', () => selectPart(h.dataset.part, false));
+                h.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        selectPart(h.dataset.part, false);
+                    }
+                });
+            });
+
+            shareBtn.addEventListener('click', async () => {
+                const shareUrl = window.location.href;
+                try {
+                    await navigator.clipboard.writeText(shareUrl);
+                    shareBtn.textContent = '복사됨!';
+                    setTimeout(() => { shareBtn.textContent = '링크 복사'; }, 1800);
+                } catch {
+                    window.prompt('아래 링크를 복사하세요:', shareUrl);
+                }
+            });
+
+            const initialPart = new URLSearchParams(window.location.search).get('part');
+            renderQuickChips();
+            selectPart(INJURY_DATA[initialPart] ? initialPart : 'knee', true);
+        })();
+    </script>
+</body>
+
+</html>
