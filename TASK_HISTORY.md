@@ -4,7 +4,7 @@
 
 ## [2026-12-04] 💰 카카오 애드핏(AdFit) 전면 활성화 (`[ADFIT_PAUSED]` 해제)
 - **요청사항**: 구글 애드센스 미승인에 따라, 주석 처리해 두었던 카카오 애드핏 광고 유닛을 전면 해제하여 애드핏 중심으로 운영 전환.
-- **수정한 내용**: `index.html` 및 `articles/*.html` 총 144개 HTML 파일에서 `[ADFIT_PAUSED]` 주석 해제(`DAN-dVAAIufu6K3XbFH7` 300×250, `DAN-qenbfRdZKFozQhAv` 320×100 등 활성화).
+- **수정한 내용**: `index.html` 및 `articles/*.html` 총 144개 HTML 파일에서 `[ADFIT_PAUSED]` 주석 해제(`DAN-dVAAIufu6K3XbFH7` 300×250, `DAN-qenbfRdZKFozQhAv` 320×100 등 활성화), `shoes.html`·`injury.html` 하단에도 `300×250` 애드핏 슬롯 1개씩 추가.
 - **앞으로 지킬 규칙**: 신규 아티클 발행 시 카카오 애드핏 슬롯이 정상 포함되는지 확인한다.
 
 ---
