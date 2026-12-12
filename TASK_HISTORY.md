@@ -2,6 +2,15 @@
 
 ---
 
+## [2026-12-13] 🧹 한국어판 전수 Google AdSense 스크립트 제거 (카카오 애드핏 단독 유지)
+- **요청사항**: 한국어판에서 Google AdSense 스크립트를 모두 제거하고 카카오 애드핏만 유지.
+- **수정한 내용**:
+  - `index.html`, `injury.html`, `shoes.html`, `about.html`, `contact.html`, `gear.html`, `guide.html`, `privacy.html`, `terms.html` 및 `articles/*.html` 등 총 166개 HTML에서 `adsbygoogle.js`(`ca-pub-1876940323402065`) 스크립트 일괄 제거.
+  - 기존 카카오 애드핏(`kakao_ad_area`) 슬롯은 전수 유지.
+- **앞으로 지킬 규칙**: 신규 아티클·페이지 발행 시 AdSense 스크립트는 삽입하지 않고 카카오 애드핏(한국어판)만 유지한다.
+
+---
+
 ## [2026-12-13] 🌍 글로벌 영문 MVP (`en/`) 구축 및 배포 (아티클·AdSense 제외, 부상진단맵 포함)
 - **요청사항**: `runanalyz.com`의 글로벌(영문) 확장 MVP 구축. 아티클, 국내 대회 일정, AdSense는 제외하고 4대 계산기·플래너·부상진단맵(`en/injury.html`)을 배포.
 - **수정한 내용**:
