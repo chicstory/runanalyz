@@ -2,6 +2,23 @@
 
 ---
 
+## [2026-12-13] 🌍 글로벌 영문 MVP (`en/`) 구축 및 배포 (아티클·AdSense 제외, 부상진단맵 포함)
+- **요청사항**: `runanalyz.com`의 글로벌(영문) 확장 MVP 구축. 아티클, 국내 대회 일정, AdSense는 제외하고 4대 계산기·플래너·부상진단맵(`en/injury.html`)을 배포.
+- **수정한 내용**:
+  - `en/index.html`, `en/en.js` 신설: `Miles (min/mi · mph) ⇄ Kilometers (min/km · km/h)` 글로벌 단위 토글, 4대 계산기(VDOT & EF, 트레드밀 ⇄ 야외 페이스, 카보넨 심박존, 마라톤 스플릿 전략) + 7일 맞춤 플래너(`.ics` 내보내기 · PNG 요약 카드 저장) 탑재.
+  - `en/injury.html` 신설: 12개 하체 부위 인터랙티브 SVG 진단맵, 신호등 기준(Go/Caution/Stop), 즉시 행동 체크리스트 탑재(AdSense 미포함).
+  - `index.html`, `sitemap.xml`: `hreflang`(`en`, `ko`, `x-default`) 태그 및 헤더 언어 전환(`EN` ⇄ `한국어`) 링크 추가, `/en/` 및 `/en/injury.html` 색인 등록.
+- **앞으로 지킬 규칙**: 아티클·국내 마라톤 일정은 한국어 루트(`index.html`)에만 유지하고, `en/`은 무서버 글로벌 도구 중심(단위 토글 포함)으로 유지한다.
+
+## [2026-12-12] 🧦 기어(Gear) 파트 실전 용품 아티클 3편 발행 & 쿠팡 파트너스 슬롯 탑재
+- **요청사항**: 일반 러닝 용품(속건 발가락 양말 등)의 과학적 소구점을 발굴하고, 추후 쿠팡 파트너스 링크를 연동할 수 있도록 기어 파트 아티클을 확충.
+- **수정한 내용**:
+  - 신규 아티클 3편 발행: `quick-dry-toe-socks-running-blister-toe-splay.html`(속건 발가락 양말), `running-belt-vs-armband-bounce-center-of-mass.html`(러닝 벨트 vs 암밴드), `anti-chafing-stick-vaseline-nipple-guard-marathon.html`(바셀린 vs 안티 채이핑 스틱 & 니플 패치).
+  - 각 아티클에 GA4, 카카오 애드핏(상·하단), `.table-wrap`, `memo.js`, `../shoes.html`·계산기 CTA 및 `[COUPANG_PARTNERS_SLOT]`(공정위 문구·`rel="sponsored nofollow noopener"` 주석 템플릿 포함) 탑재 후 `index.html`(Card 153~155)·`sitemap.xml` 등록.
+- **앞으로 지킬 규칙**: 기어 아티클 내 쿠팡 파트너스 링크 삽입 시 `[COUPANG_PARTNERS_SLOT]` 주석을 해제하고 `rel="sponsored nofollow noopener"`와 공정위 대가성 문구를 반드시 유지한다.
+
+---
+
 ## [2026-12-04] 💰 카카오 애드핏(AdFit) 전면 활성화 (`[ADFIT_PAUSED]` 해제)
 - **요청사항**: 구글 애드센스 미승인에 따라, 주석 처리해 두었던 카카오 애드핏 광고 유닛을 전면 해제하여 애드핏 중심으로 운영 전환.
 - **수정한 내용**: `index.html` 및 `articles/*.html` 총 144개 HTML 파일에서 `[ADFIT_PAUSED]` 주석 해제(`DAN-dVAAIufu6K3XbFH7` 300×250, `DAN-qenbfRdZKFozQhAv` 320×100 등 활성화), `shoes.html`·`injury.html` 하단 `300×250` 추가, 누락되어 있던 최근 아티클 8편에도 상·하단 애드핏 슬롯 일괄 삽입 완료.

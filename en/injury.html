@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Running Injury Diagnostic Map — Where Does It Hurt? | RunAnalyz</title>
+    <meta name="description" content="Click where it hurts — knee, shin, Achilles, ankle, or plantar fascia — to get instant traffic-light running guidance, likely conditions, and rehab checks.">
+    <link rel="canonical" href="https://runanalyz.com/en/injury.html">
+    <link rel="alternate" hreflang="en" href="https://runanalyz.com/en/injury.html">
+    <link rel="alternate" hreflang="ko" href="https://runanalyz.com/injury.html">
+    <link rel="alternate" hreflang="x-default" href="https://runanalyz.com/en/injury.html">
+
+    <!-- Google Tag (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QREC5DVG9M"></script>
+    <script>
+        (function(){var p=new URLSearchParams(location.search).get('exclude_me');if(p==='1')localStorage.setItem('ra_exclude_ga','1');else if(p==='0')localStorage.removeItem('ra_exclude_ga');if(localStorage.getItem('ra_exclude_ga')==='1')window['ga-disable-G-QREC5DVG9M']=true;})();
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-QREC5DVG9M');
+    </script>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩺</text></svg>">
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            word-break: normal;
+            overflow-wrap: anywhere;
+        }
+        .injury-container {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 20px 16px 80px;
+        }
+        .injury-hero {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 26px 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+        .injury-badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .injury-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: #EFF6FF;
+            color: var(--primary-blue);
+        }
+        .injury-badge-muted {
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+        }
+        .injury-title {
+            font-size: clamp(1.35rem, 1rem + 1.5vw, 1.95rem);
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.3;
+            margin-bottom: 10px;
+        }
+        .injury-desc {
+            font-size: 0.94rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        .injury-disclaimer {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            background: #F8FAFC;
+            border: 1px solid var(--border-light);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .injury-workspace {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+            gap: 20px;
+            align-items: start;
+        }
+        @media (max-width: 820px) {
+            .injury-workspace { grid-template-columns: 1fr; }
+        }
+        .map-card, .detail-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+        @media (max-width: 420px) {
+            .injury-hero, .map-card, .detail-card { padding: 16px; }
+        }
+        .view-tablist {
+            display: flex;
+            gap: 4px;
+            border-bottom: 1px solid var(--border-light);
+            overflow-x: auto;
+            scrollbar-width: none;
+            margin-bottom: 16px;
+        }
+        .view-tablist::-webkit-scrollbar { display: none; }
+        .view-tab {
+            position: relative;
+            flex: none;
+            background: transparent;
+            border: none;
+            padding: 10px 14px 12px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            min-height: 44px;
+            white-space: nowrap;
+        }
+        .view-tab[aria-selected="true"] { color: var(--primary-blue); }
+        .view-tab[aria-selected="true"]::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0;
+            border-block-end: 3px solid var(--primary-blue);
+        }
+        .svg-panel-wrap {
+            background: #F8FAFC;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 14px 10px;
+            aspect-ratio: 4 / 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .svg-panel-wrap svg {
+            width: 100%;
+            height: 100%;
+            max-height: 410px;
+            display: block;
+            user-select: none;
+        }
+        .hotspot-btn { cursor: pointer; outline: none; }
+        .hotspot-hit { fill: transparent; }
+        .hotspot-ring {
+            fill: rgba(49, 130, 246, 0.16);
+            stroke: #3182F6;
+            stroke-width: 2;
+            transition: all 0.18s ease;
+        }
+        .hotspot-dot { fill: #3182F6; transition: all 0.18s ease; }
+        .hotspot-label-bg { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1; transition: all 0.18s ease; }
+        .hotspot-label-text {
+            font-family: inherit;
+            font-size: 10.5px;
+            font-weight: 700;
+            fill: #334155;
+            pointer-events: none;
+        }
+        .hotspot-btn:hover .hotspot-ring, .hotspot-btn:focus-visible .hotspot-ring {
+            fill: rgba(49, 130, 246, 0.28);
+            stroke-width: 2.5;
+        }
+        .hotspot-btn.is-active .hotspot-ring {
+            fill: rgba(255, 94, 58, 0.22);
+            stroke: #FF5E3A;
+            stroke-width: 2.8;
+        }
+        .hotspot-btn.is-active .hotspot-dot { fill: #FF5E3A; }
+        .hotspot-btn.is-active .hotspot-label-bg { fill: #FF5E3A; stroke: #FF5E3A; }
+        .hotspot-btn.is-active .hotspot-label-text { fill: #FFFFFF; }
+        .quick-parts-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin: 14px 0 8px;
+        }
+        .quick-parts-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+        .part-chip {
+            border: 1px solid var(--border-light);
+            background: var(--bg-surface);
+            color: var(--text-secondary);
+            border-radius: var(--radius-full);
+            padding: 8px 13px;
+            min-height: 38px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .part-chip.is-active {
+            background: #EFF6FF;
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: 16px;
+        }
+        .detail-zone-tag {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            background: #EFF6FF;
+            padding: 3px 10px;
+            border-radius: var(--radius-full);
+            margin-bottom: 6px;
+        }
+        .detail-title { font-size: 1.32rem; font-weight: 800; color: var(--text-primary); line-height: 1.3; }
+        .detail-sub { font-size: 0.86rem; color: var(--text-secondary); margin-top: 4px; }
+        .share-part-btn {
+            flex-shrink: 0;
+            border: 1px solid var(--border-light);
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            border-radius: var(--radius-sm);
+            padding: 8px 12px;
+            min-height: 40px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .traffic-box { display: grid; gap: 8px; margin-bottom: 20px; }
+        .traffic-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            border: 1px solid transparent;
+        }
+        .traffic-green { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+        .traffic-yellow { background: #FFFBEB; border-color: #FDE68A; color: #92400E; }
+        .traffic-red { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+        .traffic-badge { font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+        .section-heading {
+            font-size: 0.94rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 18px 0 10px;
+        }
+        .condition-list { display: grid; gap: 10px; }
+        .condition-item {
+            background: #F8FAFC;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 13px 14px;
+        }
+        .condition-name { font-size: 0.93rem; font-weight: 800; color: var(--text-primary); margin-bottom: 4px; }
+        .condition-cue { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.55; }
+        .action-list {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+        .lang-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+            background: #F8FAFC;
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .injury-footer {
+            margin-top: 32px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+        .injury-footer a { color: var(--text-secondary); text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand">
+                <a href="index.html" style="text-decoration:none; display:flex; align-items:center; gap:8px;">
+                    <span class="brand-logo">⚡</span>
+                    <div class="brand-text">
+                        <span class="brand-name">RunAnalyz</span>
+                        <span class="brand-tagline">Precision Running Tools</span>
+                    </div>
+                </a>
+            </div>
+            <nav style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; font-size:0.85rem; font-weight:700;">
+                <a href="index.html" style="color:var(--text-secondary); text-decoration:none;">Calculators</a>
+                <a href="injury.html" style="color:var(--primary-blue); text-decoration:none;">Injury Map</a>
+                <a href="../injury.html" class="lang-pill" onclick="localStorage.setItem('ra_lang_pref','ko')">🇰🇷 한국어</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="injury-container">
+        <section class="injury-hero">
+            <div class="injury-badge-row">
+                <span class="injury-badge">Interactive Injury Map</span>
+                <span class="injury-badge injury-badge-muted">12 Lower-Body Zones · Traffic-Light Rules</span>
+            </div>
+            <h1 class="injury-title">Where Does It Hurt? 1-Second Running Injury Check</h1>
+            <p class="injury-desc">
+                Tap the painful area on the body map to see <strong>likely conditions, whether it is safe to run today (Green / Yellow / Red), and immediate self-care steps</strong>.
+            </p>
+            <div class="injury-disclaimer">
+                Educational reference only, not a medical diagnosis. If you have <strong>swelling, warmth, inability to bear weight, or sharp pain at rest</strong>, stop running and consult a sports physician.
+            </div>
+        </section>
+
+        <section class="injury-workspace" aria-label="Lower-body injury diagnostic workspace">
+            <div class="map-card">
+                <div class="view-tablist" role="tablist" aria-label="Body view">
+                    <button type="button" class="view-tab" role="tab" id="tab-front" aria-selected="true" data-view-tab="front">Front</button>
+                    <button type="button" class="view-tab" role="tab" id="tab-back" aria-selected="false" data-view-tab="back">Back</button>
+                    <button type="button" class="view-tab" role="tab" id="tab-foot" aria-selected="false" data-view-tab="foot">Foot &amp; Ankle</button>
+                </div>
+
+                <!-- Panel 1: Front -->
+                <div role="tabpanel" id="panel-front" aria-labelledby="tab-front" tabindex="0">
+                    <div class="svg-panel-wrap">
+                        <svg viewBox="0 0 320 400" role="img" aria-label="Front lower body pain map">
+                            <g fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round">
+                                <path d="M98,28 Q160,20 222,28 L232,88 Q234,116 218,130 L166,134 L160,122 L154,134 L102,130 Q86,116 88,88 Z" />
+                                <path d="M96,126 L154,132 L148,225 L142,326 L146,356 Q146,374 126,376 Q104,376 106,356 L112,324 L102,225 Z" />
+                                <path d="M166,132 L224,126 L218,225 L208,324 L214,356 Q216,376 194,376 Q174,374 174,356 L178,326 L172,225 Z" />
+                            </g>
+                            <g stroke="#CBD5E1" stroke-width="1.5" fill="none" stroke-dasharray="4 3">
+                                <ellipse cx="126" cy="222" rx="16" ry="13" />
+                                <ellipse cx="194" cy="222" rx="16" ry="13" />
+                                <line x1="160" y1="30" x2="160" y2="120" />
+                            </g>
+
+                            <g class="hotspot-btn" data-part="hip" tabindex="0" role="button" aria-label="Hip and groin">
+                                <circle class="hotspot-hit" cx="98" cy="108" r="26" />
+                                <circle class="hotspot-ring" cx="98" cy="108" r="14" />
+                                <circle class="hotspot-dot" cx="98" cy="108" r="5" />
+                                <rect class="hotspot-label-bg" x="14" y="96" width="72" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="50" y="111" text-anchor="middle">Hip / Groin</text>
+                            </g>
+
+                            <g class="hotspot-btn" data-part="thigh-front" tabindex="0" role="button" aria-label="Front thigh">
+                                <circle class="hotspot-hit" cx="196" cy="168" r="26" />
+                                <circle class="hotspot-ring" cx="196" cy="168" r="14" />
+                                <circle class="hotspot-dot" cx="196" cy="168" r="5" />
+                                <rect class="hotspot-label-bg" x="224" y="156" width="78" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="263" y="171" text-anchor="middle">Quad / Adductor</text>
+                            </g>
+
+                            <g class="hotspot-btn is-active" data-part="knee" tabindex="0" role="button" aria-label="Knee">
+                                <circle class="hotspot-hit" cx="126" cy="222" r="28" />
+                                <circle class="hotspot-ring" cx="126" cy="222" r="16" />
+                                <circle class="hotspot-dot" cx="126" cy="222" r="6" />
+                                <rect class="hotspot-label-bg" x="14" y="211" width="84" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="56" y="226" text-anchor="middle">Knee (All)</text>
+                            </g>
+
+                            <g class="hotspot-btn" data-part="shin" tabindex="0" role="button" aria-label="Shin">
+                                <circle class="hotspot-hit" cx="192" cy="285" r="26" />
+                                <circle class="hotspot-ring" cx="192" cy="285" r="14" />
+                                <circle class="hotspot-dot" cx="192" cy="285" r="5" />
+                                <rect class="hotspot-label-bg" x="224" y="274" width="66" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="257" y="289" text-anchor="middle">Shin</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Back -->
+                <div role="tabpanel" id="panel-back" aria-labelledby="tab-back" hidden>
+                    <div class="svg-panel-wrap">
+                        <svg viewBox="0 0 320 400" role="img" aria-label="Back lower body pain map">
+                            <g fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round">
+                                <path d="M98,28 Q160,22 222,28 L232,96 Q230,132 166,132 L160,118 L154,132 Q90,132 88,96 Z" />
+                                <path d="M96,126 L154,132 L148,220 Q152,265 142,300 L138,348 Q138,372 124,372 Q110,372 110,348 L108,300 Q98,265 102,220 Z" />
+                                <path d="M166,132 L224,126 L218,220 Q222,265 212,300 L210,348 Q210,372 196,372 Q182,372 182,348 L178,300 Q168,265 172,220 Z" />
+                            </g>
+                            <g stroke="#CBD5E1" stroke-width="1.5" fill="none">
+                                <path d="M100,115 Q128,125 154,112" />
+                                <path d="M166,112 Q192,125 220,115" />
+                                <line x1="124" y1="310" x2="124" y2="358" stroke-width="4" stroke="#94A3B8" stroke-linecap="round" />
+                                <line x1="196" y1="310" x2="196" y2="358" stroke-width="4" stroke="#94A3B8" stroke-linecap="round" />
+                            </g>
+
+                            <g class="hotspot-btn" data-part="glute" tabindex="0" role="button" aria-label="Glute and piriformis">
+                                <circle class="hotspot-hit" cx="122" cy="86" r="26" />
+                                <circle class="hotspot-ring" cx="122" cy="86" r="14" />
+                                <circle class="hotspot-dot" cx="122" cy="86" r="5" />
+                                <rect class="hotspot-label-bg" x="14" y="75" width="84" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="56" y="90" text-anchor="middle">Glute / Hip</text>
+                            </g>
+
+                            <g class="hotspot-btn" data-part="hamstring" tabindex="0" role="button" aria-label="Hamstring">
+                                <circle class="hotspot-hit" cx="196" cy="172" r="26" />
+                                <circle class="hotspot-ring" cx="196" cy="172" r="14" />
+                                <circle class="hotspot-dot" cx="196" cy="172" r="5" />
+                                <rect class="hotspot-label-bg" x="224" y="161" width="76" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="262" y="176" text-anchor="middle">Hamstring</text>
+                            </g>
+
+                            <g class="hotspot-btn" data-part="calf" tabindex="0" role="button" aria-label="Calf">
+                                <circle class="hotspot-hit" cx="124" cy="264" r="26" />
+                                <circle class="hotspot-ring" cx="124" cy="264" r="14" />
+                                <circle class="hotspot-dot" cx="124" cy="264" r="5" />
+                                <rect class="hotspot-label-bg" x="18" y="253" width="68" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="52" y="268" text-anchor="middle">Calf</text>
+                            </g>
+
+                            <g class="hotspot-btn" data-part="achilles" tabindex="0" role="button" aria-label="Achilles tendon">
+                                <circle class="hotspot-hit" cx="196" cy="336" r="26" />
+                                <circle class="hotspot-ring" cx="196" cy="336" r="14" />
+                                <circle class="hotspot-dot" cx="196" cy="336" r="5" />
+                                <rect class="hotspot-label-bg" x="222" y="325" width="78" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="261" y="340" text-anchor="middle">Achilles</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Foot & Ankle -->
+                <div role="tabpanel" id="panel-foot" aria-labelledby="tab-foot" hidden>
+                    <div class="svg-panel-wrap">
+                        <svg viewBox="0 0 320 400" role="img" aria-label="Foot and ankle pain map">
+                            <text x="20" y="26" font-size="11" font-weight="700" fill="#64748B">Ankle Side / Arch</text>
+                            <path d="M98,42 L148,42 L146,120 Q152,144 195,158 Q242,172 260,184 Q266,198 242,202 L96,202 Q74,200 76,178 Q82,155 92,130 Z"
+                                  fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round" />
+                            <circle cx="114" cy="144" r="13" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 2" />
+
+                            <g class="hotspot-btn" data-part="ankle-outer" tabindex="0" role="button" aria-label="Outer ankle">
+                                <circle class="hotspot-hit" cx="114" cy="156" r="24" />
+                                <circle class="hotspot-ring" cx="114" cy="156" r="13" />
+                                <circle class="hotspot-dot" cx="114" cy="156" r="5" />
+                                <rect class="hotspot-label-bg" x="158" y="64" width="112" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="214" y="79" text-anchor="middle">Outer Ankle</text>
+                                <line x1="158" y1="80" x2="125" y2="146" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2" />
+                            </g>
+
+                            <g class="hotspot-btn" data-part="foot-arch" tabindex="0" role="button" aria-label="Inner arch">
+                                <circle class="hotspot-hit" cx="164" cy="184" r="24" />
+                                <circle class="hotspot-ring" cx="164" cy="184" r="13" />
+                                <circle class="hotspot-dot" cx="164" cy="184" r="5" />
+                                <rect class="hotspot-label-bg" x="178" y="114" width="110" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="233" y="129" text-anchor="middle">Inner Arch</text>
+                                <line x1="205" y1="136" x2="172" y2="174" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2" />
+                            </g>
+
+                            <text x="20" y="236" font-size="11" font-weight="700" fill="#64748B">Sole / Heel / Toes</text>
+                            <path d="M56,314 Q54,282 95,274 Q145,266 196,262 Q245,256 266,274 Q282,292 272,322 Q256,350 202,354 Q150,352 104,348 Q58,344 56,314 Z"
+                                  fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round" />
+
+                            <g class="hotspot-btn" data-part="foot-sole" tabindex="0" role="button" aria-label="Heel and sole">
+                                <circle class="hotspot-hit" cx="106" cy="312" r="24" />
+                                <circle class="hotspot-ring" cx="106" cy="312" r="13" />
+                                <circle class="hotspot-dot" cx="106" cy="312" r="5" />
+                                <rect class="hotspot-label-bg" x="48" y="364" width="106" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="101" y="379" text-anchor="middle">Heel / Sole</text>
+                            </g>
+
+                            <g class="hotspot-btn" data-part="foot-toes" tabindex="0" role="button" aria-label="Forefoot and toes">
+                                <circle class="hotspot-hit" cx="236" cy="300" r="24" />
+                                <circle class="hotspot-ring" cx="236" cy="300" r="13" />
+                                <circle class="hotspot-dot" cx="236" cy="300" r="5" />
+                                <rect class="hotspot-label-bg" x="182" y="364" width="112" height="22" rx="11" />
+                                <text class="hotspot-label-text" x="238" y="379" text-anchor="middle">Forefoot / Toes</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="quick-parts-label">Quick Select (Mobile Friendly)</div>
+                <div class="quick-parts-grid" id="quick-parts-grid"></div>
+            </div>
+
+            <!-- Right: Live Diagnosis -->
+            <div class="detail-card" id="detail-card" aria-live="polite">
+                <div class="detail-header">
+                    <div>
+                        <span class="detail-zone-tag" id="detail-zone-tag">Front</span>
+                        <h2 class="detail-title" id="detail-title">Knee (Front · Outer · Inner)</h2>
+                        <p class="detail-sub" id="detail-sub"></p>
+                    </div>
+                    <button type="button" class="share-part-btn" id="share-part-btn">Copy Link</button>
+                </div>
+
+                <div class="traffic-box" id="traffic-box"></div>
+
+                <h3 class="section-heading">Likely Conditions &amp; Key Cues</h3>
+                <div class="condition-list" id="condition-list"></div>
+
+                <h3 class="section-heading">Immediate Action Checklist</h3>
+                <ul class="action-list" id="action-list"></ul>
+            </div>
+        </section>
+
+        <footer class="injury-footer">
+            <p>© 2026 <a href="index.html">RunAnalyz</a> · <a href="index.html">Pace &amp; HR Calculators</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a></p>
+        </footer>
+    </main>
+
+    <script>
+        (function () {
+            const INJURY_DATA = {
+                'knee': {
+                    view: 'front', viewLabel: 'Front', chipLabel: 'Knee',
+                    title: 'Knee (Front · Outer · Inner)',
+                    sub: 'The #1 running injury site — exact pain location and timing point straight to the root cause.',
+                    traffic: {
+                        green: 'Warming up eases the ache and descending stairs the next morning feels normal: easy Zone 2 jogs OK.',
+                        yellow: 'Pain creeps in after 2–3 miles (3–5 km): switch to walking, skip downhills and speed work for 7 days.',
+                        red: 'Swelling, joint locking, or sharp pain descending stairs: stop running and get evaluated.'
+                    },
+                    conditions: [
+                        { name: 'IT Band Syndrome (ITBS) — Outer Knee', cue: 'Sharp or stabbing pain on the outer bony bump after 2–3 miles, worse on downhills.' },
+                        { name: 'Patellofemoral Pain (Runner’s Knee) — Front', cue: 'Dull ache around/under the kneecap when going down stairs or sitting with bent knees.' },
+                        { name: 'Pes Anserine Bursitis — Inner Knee (below joint)', cue: 'Tenderness and mild swelling 1–2 inches below the inner knee joint line.' }
+                    ],
+                    actions: [
+                        'Check cadence: increasing step rate by 5–7% reduces knee joint load immediately.',
+                        'Strengthen hip abductors (clamshells, side-lying leg raises) rather than aggressively foam-rolling the IT band.',
+                        'Keep runs flat and conversational until stairs are pain-free.'
+                    ]
+                },
+                'shin': {
+                    view: 'front', viewLabel: 'Front', chipLabel: 'Shin',
+                    title: 'Shin (Medial / Anterior Tibia)',
+                    sub: 'Often the first alarm bell when weekly mileage or intensity jumps too fast.',
+                    traffic: {
+                        green: 'Mild tightness that fades after warm-up and no pinpoint bone tenderness: low-volume easy running OK.',
+                        yellow: 'Diffuse ache along a 4+ inch strip of the inner shin: cut mileage 30–50% and review the 10% rule.',
+                        red: 'Pinpoint pain under one fingertip or pain during a single-leg hop: possible stress fracture — stop immediately.'
+                    },
+                    conditions: [
+                        { name: 'Medial Tibial Stress Syndrome (Shin Splints)', cue: 'Broad, diffuse ache along the inner shinbone that may warm up during a run.' },
+                        { name: 'Tibial Stress Fracture', cue: 'Localized coin-sized spot of sharp pain that worsens with hopping or aches at rest.' }
+                    ],
+                    actions: [
+                        'Perform the single-leg hop test: if hopping hurts, stop impact exercise and see a doctor.',
+                        'Check shoe mileage (replace worn-out midsoles around 300–500 miles).',
+                        'Add seated/standing calf raises to absorb ground reaction forces.'
+                    ]
+                },
+                'hip': {
+                    view: 'front', viewLabel: 'Front', chipLabel: 'Hip / Groin',
+                    title: 'Hip & Front Groin',
+                    sub: 'Common after overstriding, steep hills, or sudden speed sessions.',
+                    traffic: {
+                        green: 'Full range of motion with no pinching: short flat easy runs OK.',
+                        yellow: 'Pinching in the front crease when pulling the knee up: shorten stride and avoid steep hills.',
+                        red: 'Limping or deep sharp groin pain on single-leg stance: stop running immediately.'
+                    },
+                    conditions: [
+                        { name: 'Hip Flexor Strain / Tendinopathy', cue: 'Tightness or ache at the front of the hip when lifting the knee or accelerating.' },
+                        { name: 'Femoroacetabular Impingement (FAI)', cue: 'Deep front-groin pinching ("C-sign") during deep hip flexion or long sitting.' }
+                    ],
+                    actions: [
+                        'Avoid aggressive static hip-flexor stretching if the tendon feels pinched; focus on glute bridges.',
+                        'Shorten stride length and keep feet landing under your center of mass.'
+                    ]
+                },
+                'thigh-front': {
+                    view: 'front', viewLabel: 'Front', chipLabel: 'Quad / Adductor',
+                    title: 'Thigh (Quadriceps & Inner Adductors)',
+                    sub: 'Distinguish normal post-workout soreness (DOMS) from a localized muscle strain.',
+                    traffic: {
+                        green: 'Symmetric heavy legs fading within 48–72 hours: light recovery jogs OK.',
+                        yellow: 'One-sided tightness or weakness on downhills: skip speed work and rest 2–3 days.',
+                        red: 'Sudden "pop", bruising, or sharp pain on one spot: stop immediately.'
+                    },
+                    conditions: [
+                        { name: 'Delayed Onset Muscle Soreness (DOMS)', cue: 'Symmetric soreness 24–48h after downhill or hard efforts that eases with light movement.' },
+                        { name: 'Quadriceps / Adductor Strain', cue: 'Localized one-sided pull that worsens when stretching or pushing off.' }
+                    ],
+                    actions: [
+                        'Use easy walking or spinning to restore blood flow; avoid aggressive stretching in the first 72 hours of a strain.',
+                        'Gradually reintroduce downhill running only after pain-free squats.'
+                    ]
+                },
+                'glute': {
+                    view: 'back', viewLabel: 'Back', chipLabel: 'Glute',
+                    title: 'Glute & Deep Piriformis',
+                    sub: 'Deep buttock aches can irritate the sciatic nerve if ignored.',
+                    traffic: {
+                        green: 'Mild tightness without tingling down the leg: easy flat runs OK.',
+                        yellow: 'Deep ache after sitting or long runs: reduce sitting time and lower volume.',
+                        red: 'Electric shock, numbness, or tingling radiating down the leg: stop and get assessed.'
+                    },
+                    conditions: [
+                        { name: 'Piriformis Syndrome', cue: 'Deep glute ache that flares after prolonged sitting or uphill running.' },
+                        { name: 'Proximal Glute Tendinopathy', cue: 'Pain over the outer hip bone when lying on that side or standing on one leg.' }
+                    ],
+                    actions: [
+                        'Take movement breaks every 45 minutes if working at a desk.',
+                        'Add isometric glute holds and clamshells before stretching.'
+                    ]
+                },
+                'hamstring': {
+                    view: 'back', viewLabel: 'Back', chipLabel: 'Hamstring',
+                    title: 'Hamstring (Back of Thigh)',
+                    sub: 'High hamstring tendonitis near the sit-bone requires patience and heavy slow loading.',
+                    traffic: {
+                        green: 'Mild symmetric stiffness that loosens up: easy pace only.',
+                        yellow: 'Ache near the sit-bone when sitting or striding fast: drop intervals and hill sprints.',
+                        red: 'Sudden sharp grab mid-stride or bruising: stop immediately.'
+                    },
+                    conditions: [
+                        { name: 'Proximal Hamstring Tendinopathy', cue: 'Deep ache right under the sit-bone, especially when sitting on hard surfaces or running fast.' },
+                        { name: 'Mid-Belly Hamstring Strain', cue: 'Sudden sharp pain during sprinting or high-speed intervals.' }
+                    ],
+                    actions: [
+                        'Avoid aggressive toe-touch hamstring stretches if the sit-bone tendon is irritated.',
+                        'Use isometric hamstring bridges to calm tendon pain.'
+                    ]
+                },
+                'calf': {
+                    view: 'back', viewLabel: 'Back', chipLabel: 'Calf',
+                    title: 'Calf (Gastrocnemius & Soleus)',
+                    sub: 'Common when switching to low-drop/carbon shoes or increasing speed work.',
+                    traffic: {
+                        green: 'Mild bilateral fatigue: easy jogging OK.',
+                        yellow: 'One-sided knot or tightness on push-off: pause speed work and check shoe drop.',
+                        red: 'Sudden "gunshot/rock hit" sensation in the calf: stop immediately (tear risk).'
+                    },
+                    conditions: [
+                        { name: 'Soleus Strain (Deep Lower Calf)', cue: 'Dull tightness lower down the calf during steady aerobic runs.' },
+                        { name: 'Gastrocnemius Strain (Upper Calf)', cue: 'Sharp grab in the upper calf during explosive push-offs.' }
+                    ],
+                    actions: [
+                        'Transition gradually to low-drop (0–4 mm) or carbon-plated shoes.',
+                        'Build both straight-knee and bent-knee calf raise strength.'
+                    ]
+                },
+                'achilles': {
+                    view: 'back', viewLabel: 'Back', chipLabel: 'Achilles',
+                    title: 'Achilles Tendon',
+                    sub: 'Morning stiffness is your #1 daily barometer for Achilles load.',
+                    traffic: {
+                        green: 'Morning stiffness clears within 5 minutes and pain stays ≤2/10: controlled flat running OK.',
+                        yellow: 'Stiffness lasts >15 minutes or worsens the next morning: cut speed/hills and start heavy calf raises.',
+                        red: 'Visible nodule swelling, creaking, or limp: stop running and consult a clinician.'
+                    },
+                    conditions: [
+                        { name: 'Mid-Portion Achilles Tendinopathy', cue: 'Stiffness 1–2 inches above the heel bone first thing in the morning.' },
+                        { name: 'Insertional Achilles Tendinopathy', cue: 'Pain right where the tendon attaches to the back of the heel bone.' }
+                    ],
+                    actions: [
+                        'Do NOT aggressively stretch a sore insertional Achilles over a stair edge.',
+                        'Start isometric calf holds (45 sec × 5) for pain relief, progressing to slow heavy calf raises.'
+                    ]
+                },
+                'ankle-outer': {
+                    view: 'foot', viewLabel: 'Foot & Ankle', chipLabel: 'Outer Ankle',
+                    title: 'Outer Ankle (Peroneal Tendons)',
+                    sub: 'Overloaded by cambered roads, trail unevenness, or old ankle sprains.',
+                    traffic: {
+                        green: 'No swelling and stable single-leg balance: flat paved runs OK.',
+                        yellow: 'Pulling behind the outer ankle bone on turns: stay on flat surfaces and do balance work.',
+                        red: 'Swelling, bruising, or ankle giving way: stop and follow acute ankle care.'
+                    },
+                    conditions: [
+                        { name: 'Peroneal Tendinopathy', cue: 'Ache curving behind and below the outer ankle bone, worse on uneven ground.' },
+                        { name: 'Lateral Ankle Sprain', cue: 'Acute roll followed by swelling and tenderness over the outer ligaments.' }
+                    ],
+                    actions: [
+                        'Practice single-leg balance (30–60 sec) and banded ankle eversion.',
+                        'Run on flat, predictable surfaces until pain settles.'
+                    ]
+                },
+                'foot-arch': {
+                    view: 'foot', viewLabel: 'Foot & Ankle', chipLabel: 'Inner Arch',
+                    title: 'Inner Ankle & Arch (Posterior Tibialis)',
+                    sub: 'The primary arch-supporting tendon — reacts quickly to worn-out shoes.',
+                    traffic: {
+                        green: 'Single-leg heel raise is pain-free: easy running OK.',
+                        yellow: 'Inner ankle soreness after runs: check shoe wear and avoid excessively soft/unstable shoes.',
+                        red: 'Unable to perform a single-leg heel raise or visible arch collapse: stop running.'
+                    },
+                    conditions: [
+                        { name: 'Posterior Tibial Tendinopathy', cue: 'Pain along the inner ankle bone wrapping down into the arch.' }
+                    ],
+                    actions: [
+                        'Test single-leg heel raises on both sides to spot early weakness.',
+                        'Rotate in a slightly more structured daily trainer if shoes are overly compressed.'
+                    ]
+                },
+                'foot-sole': {
+                    view: 'foot', viewLabel: 'Foot & Ankle', chipLabel: 'Heel / Sole',
+                    title: 'Heel & Sole (Plantar Fascia)',
+                    sub: 'Classic "first-step morning pain" that warms up as you walk.',
+                    traffic: {
+                        green: 'First-step morning ache is mild and settles quickly: light easy runs OK.',
+                        yellow: 'Sharp heel pain first thing in the morning: wear supportive indoor slides and reduce volume.',
+                        red: 'Pain worsens as you run or you limp while walking: pause running.'
+                    },
+                    conditions: [
+                        { name: 'Plantar Fasciopathy', cue: 'Sharp stab at the inner bottom of the heel on your first steps out of bed.' },
+                        { name: 'Heel Fat Pad Bruise', cue: 'Deep bruised feeling directly under the center of the heel.' }
+                    ],
+                    actions: [
+                        'Never walk barefoot on hard floors while recovering — use cushioned recovery slides indoors.',
+                        'Do towel-assisted plantar fascia stretches before your first step out of bed.'
+                    ]
+                },
+                'foot-toes': {
+                    view: 'foot', viewLabel: 'Foot & Ankle', chipLabel: 'Forefoot / Toes',
+                    title: 'Forefoot, Toes & Nails',
+                    sub: 'Often caused by tight toe boxes, swollen feet on long runs, or forefoot overload.',
+                    traffic: {
+                        green: 'Mild friction or hot spot: switch to moisture-wicking socks and check lacing.',
+                        yellow: 'Numbness between 3rd–4th toes or ball-of-foot ache: widen toe box and loosen forefoot laces.',
+                        red: 'Pinpoint pain over a metatarsal bone when hopping: rule out a metatarsal stress fracture.'
+                    },
+                    conditions: [
+                        { name: 'Morton’s Neuroma / Metatarsalgia', cue: 'Burning or "pebble in the shoe" feeling under the ball of the foot or between toes.' },
+                        { name: 'Metatarsal Stress Fracture', cue: 'Localized top-of-foot pain over one bone that worsens with push-off.' }
+                    ],
+                    actions: [
+                        'Use a Runner’s Loop (heel lock) lacing to stop toes slamming forward on downhills.',
+                        'Ensure at least a thumb’s width of room in front of your longest toe.'
+                    ]
+                }
+            };
+
+            const viewTabs = document.querySelectorAll('.view-tab');
+            const panels = {
+                front: document.getElementById('panel-front'),
+                back: document.getElementById('panel-back'),
+                foot: document.getElementById('panel-foot')
+            };
+            const hotspots = document.querySelectorAll('.hotspot-btn');
+            const quickGrid = document.getElementById('quick-parts-grid');
+            const shareBtn = document.getElementById('share-part-btn');
+
+            const els = {
+                zoneTag: document.getElementById('detail-zone-tag'),
+                title: document.getElementById('detail-title'),
+                sub: document.getElementById('detail-sub'),
+                traffic: document.getElementById('traffic-box'),
+                conditions: document.getElementById('condition-list'),
+                actions: document.getElementById('action-list')
+            };
+
+            let currentPart = 'knee';
+
+            function renderQuickChips() {
+                quickGrid.innerHTML = Object.entries(INJURY_DATA).map(([key, item]) => (
+                    `<button type="button" class="part-chip${key === currentPart ? ' is-active' : ''}" data-chip-part="${key}">${item.chipLabel}</button>`
+                )).join('');
+                quickGrid.querySelectorAll('[data-chip-part]').forEach(btn => {
+                    btn.addEventListener('click', () => selectPart(btn.dataset.chipPart, true));
+                });
+            }
+
+            function switchView(viewKey, focusTab) {
+                viewTabs.forEach(tab => {
+                    const selected = tab.dataset.viewTab === viewKey;
+                    tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+                    if (selected && focusTab) tab.focus();
+                });
+                Object.entries(panels).forEach(([key, panel]) => {
+                    const active = key === viewKey;
+                    panel.hidden = !active;
+                    if (active) panel.setAttribute('tabindex', '0');
+                    else panel.removeAttribute('tabindex');
+                });
+            }
+
+            function selectPart(partKey, syncView) {
+                const data = INJURY_DATA[partKey];
+                if (!data) return;
+                currentPart = partKey;
+                if (syncView) switchView(data.view, false);
+
+                hotspots.forEach(h => h.classList.toggle('is-active', h.dataset.part === partKey));
+                quickGrid.querySelectorAll('[data-chip-part]').forEach(chip => chip.classList.toggle('is-active', chip.dataset.chipPart === partKey));
+
+                els.zoneTag.textContent = data.viewLabel;
+                els.title.textContent = data.title;
+                els.sub.textContent = data.sub;
+
+                els.traffic.innerHTML = `
+                    <div class="traffic-row traffic-green"><span class="traffic-badge">🟢 Go</span><span>${data.traffic.green}</span></div>
+                    <div class="traffic-row traffic-yellow"><span class="traffic-badge">🟡 Caution</span><span>${data.traffic.yellow}</span></div>
+                    <div class="traffic-row traffic-red"><span class="traffic-badge">🔴 Stop</span><span>${data.traffic.red}</span></div>
+                `;
+
+                els.conditions.innerHTML = data.conditions.map(c => `
+                    <div class="condition-item">
+                        <div class="condition-name">${c.name}</div>
+                        <div class="condition-cue">${c.cue}</div>
+                    </div>
+                `).join('');
+
+                els.actions.innerHTML = data.actions.map(a => `<li>${a}</li>`).join('');
+
+                const url = new URL(window.location.href);
+                url.searchParams.set('part', partKey);
+                window.history.replaceState({}, '', url.toString());
+            }
+
+            viewTabs.forEach((tab, idx) => {
+                tab.addEventListener('click', () => switchView(tab.dataset.viewTab, false));
+                tab.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        const next = e.key === 'ArrowRight'
+                            ? viewTabs[(idx + 1) % viewTabs.length]
+                            : viewTabs[(idx - 1 + viewTabs.length) % viewTabs.length];
+                        switchView(next.dataset.viewTab, true);
+                    }
+                });
+            });
+
+            hotspots.forEach(h => {
+                h.addEventListener('click', () => selectPart(h.dataset.part, false));
+                h.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        selectPart(h.dataset.part, false);
+                    }
+                });
+            });
+
+            shareBtn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(window.location.href);
+                    shareBtn.textContent = 'Copied!';
+                    setTimeout(() => { shareBtn.textContent = 'Copy Link'; }, 1800);
+                } catch {
+                    window.prompt('Copy this link:', window.location.href);
+                }
+            });
+
+            const initialPart = new URLSearchParams(window.location.search).get('part');
+            renderQuickChips();
+            selectPart(INJURY_DATA[initialPart] ? initialPart : 'knee', true);
+        })();
+    </script>
+</body>
+
+</html>
