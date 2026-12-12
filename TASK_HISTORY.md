@@ -1,4 +1,7 @@
-# 📜 RunAnalyz Mk2 작업 히스토리 (Task History)
+## [2026-12-13] 🧦 발가락 양말 아티클 쿠팡 파트너스 링크 1호 활성화
+- **요청사항**: `quick-dry-toe-socks-running-blister-toe-splay.html`에 인진지 런 오리지널 5지 양말 쿠팡 파트너스 링크 및 공정위 대가성 문구 활성화 후 배포.
+- **수정한 내용**: `articles/quick-dry-toe-socks-running-blister-toe-splay.html` 내 `[COUPANG_PARTNERS_SLOT]` 주석 해제, `https://link.coupang.com/a/jqvgp85gOG`(`rel="sponsored nofollow noopener"`) 및 공정위 문구 적용.
+- **앞으로 지킬 규칙**: 쿠팡 파트너스 링크 추가 시 `rel="sponsored nofollow noopener"`와 공정위 대가성 문구를 반드시 함께 노출한다.
 
 ---
 
