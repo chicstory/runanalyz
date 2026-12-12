@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Running Shoe Spec Matrix (133 Models) — Functional Guide &amp; 1:1 Compare | RunAnalyz</title>
+    <meta name="description" content="Compare 133 running shoes across 9 brands by functional role, weight (g/oz), heel drop, stack height, carbon plate, and MSRP tier. Zero ads or affiliate links.">
+    <link rel="canonical" href="https://runanalyz.com/en/shoes.html">
+    <link rel="alternate" hreflang="en" href="https://runanalyz.com/en/shoes.html">
+    <link rel="alternate" hreflang="ko" href="https://runanalyz.com/shoes.html">
+    <link rel="alternate" hreflang="x-default" href="https://runanalyz.com/en/shoes.html">
+
+    <!-- Google Tag (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QREC5DVG9M"></script>
+    <script>
+        (function(){var p=new URLSearchParams(location.search).get('exclude_me');if(p==='1')localStorage.setItem('ra_exclude_ga','1');else if(p==='0')localStorage.removeItem('ra_exclude_ga');if(localStorage.getItem('ra_exclude_ga')==='1')window['ga-disable-G-QREC5DVG9M']=true;})();
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-QREC5DVG9M');
+    </script>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👟</text></svg>">
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            word-break: normal;
+            overflow-wrap: anywhere;
+        }
+        .shoes-wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 20px 16px 96px;
+        }
+        .shoes-hero {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 18px;
+        }
+        .shoes-title {
+            font-size: clamp(1.35rem, 1rem + 1.4vw, 1.9rem);
+            font-weight: 800;
+            color: #0F172A;
+            margin: 8px 0;
+        }
+        .shoes-sub {
+            font-size: 0.92rem;
+            color: #475569;
+            line-height: 1.55;
+            margin: 0;
+        }
+        .filter-panel {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 18px;
+            display: grid;
+            gap: 12px;
+        }
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+        .chip-label {
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: #64748B;
+            margin-right: 4px;
+            text-transform: uppercase;
+        }
+        .f-chip {
+            min-height: 36px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            color: #334155;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .f-chip.active {
+            background: #2563EB;
+            border-color: #2563EB;
+            color: #FFFFFF;
+        }
+        .search-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            min-height: 42px;
+            padding: 8px 14px;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+        .shoes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 14px;
+        }
+        .shoe-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+        .shoe-card:hover {
+            transform: translateY(-2px);
+            border-color: #93C5FD;
+        }
+        .shoe-img-box {
+            height: 140px;
+            background: #F8FAFC;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .shoe-img-box img {
+            max-width: 90%;
+            max-height: 125px;
+            object-fit: contain;
+        }
+        .shoe-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .s-badge {
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: #EFF6FF;
+            color: #1E40AF;
+        }
+        .s-badge-carbon {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+        .s-badge-msrp {
+            background: #F1F5F9;
+            color: #334155;
+        }
+        .shoe-name {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #0F172A;
+            margin: 0;
+            cursor: pointer;
+        }
+        .shoe-specs-mini {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background: #F8FAFC;
+            border-radius: 10px;
+            padding: 8px;
+            text-align: center;
+            font-size: 0.76rem;
+        }
+        .shoe-specs-mini strong {
+            display: block;
+            font-size: 0.85rem;
+            color: #0F172A;
+        }
+        .shoe-card-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: auto;
+        }
+        .btn-sm {
+            min-height: 38px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            color: #0F172A;
+        }
+        .btn-sm.primary {
+            background: #2563EB;
+            border-color: #2563EB;
+            color: #FFFFFF;
+        }
+        .btn-sm.selected {
+            background: #10B981;
+            border-color: #10B981;
+            color: #FFFFFF;
+        }
+        .compare-dock {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(94vw, 680px);
+            background: #0F172A;
+            color: #FFFFFF;
+            border-radius: 16px;
+            padding: 12px 16px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.35);
+            z-index: 90;
+        }
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+        .modal-box {
+            background: #FFFFFF;
+            border-radius: 18px;
+            max-width: 680px;
+            width: 100%;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 22px;
+            position: relative;
+        }
+        .lang-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+            background: #F8FAFC;
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .score-bar-track {
+            height: 8px;
+            background: #E2E8F0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .score-bar-fill {
+            height: 100%;
+            background: #2563EB;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand">
+                <a href="index.html" style="text-decoration:none; display:flex; align-items:center; gap:8px;">
+                    <span class="brand-logo">⚡</span>
+                    <div class="brand-text">
+                        <span class="brand-name">RunAnalyz</span>
+                        <span class="brand-tagline">Precision Running Tools</span>
+                    </div>
+                </a>
+            </div>
+            <nav style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; font-size:0.85rem; font-weight:700;">
+                <a href="index.html" style="color:var(--text-secondary); text-decoration:none;">Calculators</a>
+                <a href="injury.html" style="color:var(--text-secondary); text-decoration:none;">Injury Map</a>
+                <a href="shoes.html" style="color:var(--primary-blue); text-decoration:none;">Shoe Matrix</a>
+                <a href="../shoes.html" class="lang-pill" onclick="localStorage.setItem('ra_lang_pref','ko')">🇰🇷 한국어</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="shoes-wrap">
+        <section class="shoes-hero">
+            <span class="s-badge">133 Models · 9 Global Brands · MSRP-Based Functional Guide</span>
+            <h1 class="shoes-title">Running Shoe Functional Spec Matrix</h1>
+            <p class="shoes-sub">
+                Compare running shoes strictly by <strong>functional role, weight (g/oz), heel drop, stack height, carbon plate, and MSRP tier</strong>. No store links, no discount spam, no ads.
+            </p>
+        </section>
+
+        <section class="filter-panel">
+            <div class="chip-row" id="cat-chips">
+                <span class="chip-label">Role</span>
+                <button type="button" class="f-chip active" data-cat="all">All</button>
+                <button type="button" class="f-chip" data-cat="daily">Daily Trainer</button>
+                <button type="button" class="f-chip" data-cat="cushion">Max Cushion</button>
+                <button type="button" class="f-chip" data-cat="stability">Stability</button>
+                <button type="button" class="f-chip" data-cat="tempo">Tempo / Speed</button>
+                <button type="button" class="f-chip" data-cat="race">Carbon / Race</button>
+            </div>
+
+            <div class="chip-row" id="brand-chips">
+                <span class="chip-label">Brand</span>
+                <button type="button" class="f-chip active" data-brand="all">All</button>
+                <button type="button" class="f-chip" data-brand="nike">Nike</button>
+                <button type="button" class="f-chip" data-brand="adidas">Adidas</button>
+                <button type="button" class="f-chip" data-brand="asics">ASICS</button>
+                <button type="button" class="f-chip" data-brand="hoka">Hoka</button>
+                <button type="button" class="f-chip" data-brand="newbalance">New Balance</button>
+                <button type="button" class="f-chip" data-brand="saucony">Saucony</button>
+                <button type="button" class="f-chip" data-brand="brooks">Brooks</button>
+                <button type="button" class="f-chip" data-brand="mizuno">Mizuno</button>
+                <button type="button" class="f-chip" data-brand="puma">Puma</button>
+            </div>
+
+            <div class="search-row">
+                <input type="search" id="shoe-search" class="search-input" placeholder="Search model name (e.g., Pegasus, Superblast, Vaporfly, Clifton)...">
+                <select id="shoe-sort" class="form-input" style="width:auto; min-height:42px;">
+                    <option value="default">Sort: Featured</option>
+                    <option value="weight-asc">Weight: Lightest First</option>
+                    <option value="msrp-asc">MSRP Tier: Lowest First</option>
+                    <option value="msrp-desc">MSRP Tier: Highest First</option>
+                </select>
+                <span id="shoe-count" style="font-size:0.84rem; font-weight:700; color:#64748B;">Loading...</span>
+            </div>
+        </section>
+
+        <section id="shoes-grid" class="shoes-grid"></section>
+    </main>
+
+    <!-- 1:1 Comparison Dock -->
+    <div id="compare-dock" class="compare-dock">
+        <div id="compare-dock-text" style="font-size:0.86rem; font-weight:700;">Select 2 shoes to compare</div>
+        <div style="display:flex; gap:8px;">
+            <button type="button" id="btn-open-compare" class="btn-sm primary" style="padding:6px 14px;" disabled>Compare 1:1</button>
+            <button type="button" id="btn-clear-compare" class="btn-sm" style="padding:6px 10px;">Clear</button>
+        </div>
+    </div>
+
+    <!-- Detail / Compare Modal -->
+    <div id="shoe-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <button type="button" id="modal-close" style="position:absolute; top:14px; right:14px; border:none; background:#F1F5F9; border-radius:8px; width:34px; height:34px; font-weight:800; cursor:pointer;">✕</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="../data/shoes.js"></script>
+    <script>
+        (function () {
+            'use strict';
+
+            let allShoes = [];
+            let activeCat = 'all';
+            let activeBrand = 'all';
+            let compareList = [];
+
+            const CAT_MAP = {
+                daily: 'Daily Trainer',
+                budget: 'Value Daily',
+                cushion: 'Cushioned Daily',
+                'max-cushion': 'Max Cushion',
+                stability: 'Stability',
+                tempo: 'Tempo / Speed',
+                carbon: 'Carbon Trainer',
+                race: 'Race Day'
+            };
+
+            function catGroup(cat) {
+                if (cat === 'daily' || cat === 'budget') return 'daily';
+                if (cat === 'cushion' || cat === 'max-cushion') return 'cushion';
+                if (cat === 'carbon' || cat === 'race') return 'race';
+                return cat;
+            }
+
+            function approxUsdMsrp(krw) {
+                if (!krw || krw <= 0) return null;
+                return Math.round((krw / 1350) / 5) * 5;
+            }
+
+            function msrpTierLabel(krw) {
+                const usd = approxUsdMsrp(krw);
+                if (!usd) return 'Standard Tier';
+                if (usd < 120) return `Entry (~$${usd})`;
+                if (usd < 170) return `Mid (~$${usd})`;
+                if (usd < 220) return `Premium (~$${usd})`;
+                return `Super Shoe (~$${usd})`;
+            }
+
+            function mapToebox(val) {
+                if (val === '넓음') return 'Wide';
+                if (val === '좁음') return 'Narrow';
+                return 'Standard';
+            }
+
+            function brandName(b) {
+                const map = {
+                    nike: 'Nike', adidas: 'Adidas', asics: 'ASICS', hoka: 'Hoka',
+                    newbalance: 'New Balance', saucony: 'Saucony', brooks: 'Brooks',
+                    mizuno: 'Mizuno', puma: 'Puma'
+                };
+                return map[b] || b;
+            }
+
+            function getFiltered() {
+                const q = document.getElementById('shoe-search').value.trim().toLowerCase();
+                const sort = document.getElementById('shoe-sort').value;
+
+                let list = allShoes.filter(s => {
+                    if (activeCat !== 'all' && catGroup(s.category) !== activeCat) return false;
+                    if (activeBrand !== 'all' && s.brand !== activeBrand) return false;
+                    if (q && !(`${brandName(s.brand)} ${s.name}`.toLowerCase().includes(q))) return false;
+                    return true;
+                });
+
+                if (sort === 'weight-asc') list.sort((a, b) => (a.weight_g || 999) - (b.weight_g || 999));
+                else if (sort === 'msrp-asc') list.sort((a, b) => (a.msrp_krw || 999999) - (b.msrp_krw || 999999));
+                else if (sort === 'msrp-desc') list.sort((a, b) => (b.msrp_krw || 0) - (a.msrp_krw || 0));
+
+                return list;
+            }
+
+            function renderGrid() {
+                const list = getFiltered();
+                document.getElementById('shoe-count').textContent = `${list.length} shoes`;
+                const grid = document.getElementById('shoes-grid');
+
+                if (!list.length) {
+                    grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:#64748B; background:#fff; border-radius:14px; border:1px solid #E2E8F0;">No matching running shoes found. Try clearing filters.</div>';
+                    return;
+                }
+
+                grid.innerHTML = list.map(s => {
+                    const oz = s.weight_g ? (s.weight_g / 28.3495).toFixed(1) : '-';
+                    const inCompare = compareList.includes(s.id);
+                    return `
+                        <article class="shoe-card">
+                            <div class="shoe-img-box" data-detail="${s.id}">
+                                <img src="../${s.image}" alt="${brandName(s.brand)} ${s.name}" loading="lazy">
+                            </div>
+                            <div class="shoe-badges">
+                                <span class="s-badge">${CAT_MAP[s.category] || s.category}</span>
+                                ${s.has_carbon ? '<span class="s-badge s-badge-carbon">Carbon Plate</span>' : ''}
+                                <span class="s-badge s-badge-msrp">${msrpTierLabel(s.msrp_krw)}</span>
+                            </div>
+                            <h2 class="shoe-name" data-detail="${s.id}">${brandName(s.brand)} ${s.name}</h2>
+                            <div class="shoe-specs-mini">
+                                <div><span>Weight</span><strong>${s.weight_g ? `${s.weight_g}g (${oz}oz)` : '-'}</strong></div>
+                                <div><span>Drop</span><strong>${s.drop_mm != null ? `${s.drop_mm} mm` : '-'}</strong></div>
+                                <div><span>Stack</span><strong>${s.stack_heel_mm ? `${s.stack_heel_mm} mm` : '-'}</strong></div>
+                            </div>
+                            <div class="shoe-card-actions">
+                                <button type="button" class="btn-sm" data-detail="${s.id}">Specs</button>
+                                <button type="button" class="btn-sm ${inCompare ? 'selected' : 'primary'}" data-compare="${s.id}">${inCompare ? '✓ Added' : '+ Compare'}</button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                grid.querySelectorAll('[data-detail]').forEach(el => {
+                    el.addEventListener('click', () => openDetailModal(el.dataset.detail));
+                });
+                grid.querySelectorAll('[data-compare]').forEach(btn => {
+                    btn.addEventListener('click', () => toggleCompare(btn.dataset.compare));
+                });
+            }
+
+            function toggleCompare(id) {
+                if (compareList.includes(id)) {
+                    compareList = compareList.filter(x => x !== id);
+                } else {
+                    if (compareList.length >= 2) compareList.shift();
+                    compareList.push(id);
+                }
+                updateCompareDock();
+                renderGrid();
+            }
+
+            function updateCompareDock() {
+                const dock = document.getElementById('compare-dock');
+                if (!compareList.length) {
+                    dock.style.display = 'none';
+                    return;
+                }
+                dock.style.display = 'flex';
+                const names = compareList.map(id => {
+                    const s = allShoes.find(x => x.id === id);
+                    return s ? `${brandName(s.brand)} ${s.name}` : id;
+                });
+                document.getElementById('compare-dock-text').textContent = names.join('  vs  ');
+                document.getElementById('btn-open-compare').disabled = compareList.length < 2;
+            }
+
+            function openDetailModal(id) {
+                const s = allShoes.find(x => x.id === id);
+                if (!s) return;
+                const oz = s.weight_g ? (s.weight_g / 28.3495).toFixed(1) : '-';
+                const body = document.getElementById('modal-body');
+                body.innerHTML = `
+                    <div style="text-align:center; background:#F8FAFC; border-radius:14px; padding:16px; margin-bottom:16px;">
+                        <img src="../${s.image}" alt="${s.name}" style="max-height:170px; object-fit:contain;">
+                    </div>
+                    <div class="shoe-badges" style="margin-bottom:8px;">
+                        <span class="s-badge">${CAT_MAP[s.category] || s.category}</span>
+                        ${s.has_carbon ? '<span class="s-badge s-badge-carbon">Carbon Plate</span>' : '<span class="s-badge">Non-Carbon</span>'}
+                        <span class="s-badge s-badge-msrp">${msrpTierLabel(s.msrp_krw)}</span>
+                    </div>
+                    <h2 style="margin:0 0 12px; font-size:1.35rem; color:#0F172A;">${brandName(s.brand)} ${s.name}</h2>
+                    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:16px; font-size:0.86rem;">
+                        <div style="background:#F8FAFC; padding:10px 12px; border-radius:10px;"><strong>Weight:</strong> ${s.weight_g ? `${s.weight_g}g (${oz} oz)` : '-'}</div>
+                        <div style="background:#F8FAFC; padding:10px 12px; border-radius:10px;"><strong>Heel Drop:</strong> ${s.drop_mm != null ? `${s.drop_mm} mm` : '-'}</div>
+                        <div style="background:#F8FAFC; padding:10px 12px; border-radius:10px;"><strong>Heel Stack:</strong> ${s.stack_heel_mm ? `${s.stack_heel_mm} mm` : '-'}</div>
+                        <div style="background:#F8FAFC; padding:10px 12px; border-radius:10px;"><strong>Toebox / Wide:</strong> ${mapToebox(s.toebox_width)} (${s.wide_available ? 'Wide available' : 'Standard only'})</div>
+                    </div>
+                    <div style="display:grid; gap:10px;">
+                        ${[['Cushioning', s.cushion_score], ['Stability', s.stability_score], ['Responsiveness', s.responsiveness_score]].map(([lbl, sc]) => `
+                            <div>
+                                <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700; margin-bottom:4px;">
+                                    <span>${lbl}</span><span>${sc || 3} / 5</span>
+                                </div>
+                                <div class="score-bar-track"><div class="score-bar-fill" style="width:${((sc || 3) / 5) * 100}%"></div></div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                document.getElementById('shoe-modal').style.display = 'flex';
+            }
+
+            function openCompareModal() {
+                if (compareList.length < 2) return;
+                const a = allShoes.find(x => x.id === compareList[0]);
+                const b = allShoes.find(x => x.id === compareList[1]);
+                if (!a || !b) return;
+
+                const rows = [
+                    ['Category', CAT_MAP[a.category] || a.category, CAT_MAP[b.category] || b.category],
+                    ['MSRP Tier', msrpTierLabel(a.msrp_krw), msrpTierLabel(b.msrp_krw)],
+                    ['Weight', `${a.weight_g}g (${(a.weight_g / 28.3495).toFixed(1)}oz)`, `${b.weight_g}g (${(b.weight_g / 28.3495).toFixed(1)}oz)`],
+                    ['Heel Drop', `${a.drop_mm} mm`, `${b.drop_mm} mm`],
+                    ['Heel Stack', `${a.stack_heel_mm} mm`, `${b.stack_heel_mm} mm`],
+                    ['Carbon Plate', a.has_carbon ? 'Yes' : 'No', b.has_carbon ? 'Yes' : 'No'],
+                    ['Cushion / Stability / Bounce', `${a.cushion_score} / ${a.stability_score} / ${a.responsiveness_score}`, `${b.cushion_score} / ${b.stability_score} / ${b.responsiveness_score}`],
+                    ['Wide Sizing', a.wide_available ? 'Yes' : 'No', b.wide_available ? 'Yes' : 'No']
+                ];
+
+                document.getElementById('modal-body').innerHTML = `
+                    <h2 style="margin:0 0 14px; font-size:1.25rem;">1:1 Spec Comparison</h2>
+                    <table style="width:100%; border-collapse:collapse; font-size:0.86rem; text-align:left;">
+                        <thead>
+                            <tr style="border-bottom:2px solid #E2E8F0;">
+                                <th style="padding:8px;">Spec</th>
+                                <th style="padding:8px; color:#2563EB;">${brandName(a.brand)} ${a.name}</th>
+                                <th style="padding:8px; color:#0F172A;">${brandName(b.brand)} ${b.name}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rows.map(([k, v1, v2]) => `
+                                <tr style="border-bottom:1px solid #F1F5F9;">
+                                    <td style="padding:9px 8px; font-weight:700; color:#64748B;">${k}</td>
+                                    <td style="padding:9px 8px; font-weight:700;">${v1}</td>
+                                    <td style="padding:9px 8px; font-weight:700;">${v2}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+                document.getElementById('shoe-modal').style.display = 'flex';
+            }
+
+            document.querySelectorAll('#cat-chips .f-chip').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#cat-chips .f-chip').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeCat = btn.dataset.cat;
+                    renderGrid();
+                });
+            });
+
+            document.querySelectorAll('#brand-chips .f-chip').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#brand-chips .f-chip').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeBrand = btn.dataset.brand;
+                    renderGrid();
+                });
+            });
+
+            document.getElementById('shoe-search').addEventListener('input', renderGrid);
+            document.getElementById('shoe-sort').addEventListener('change', renderGrid);
+            document.getElementById('btn-open-compare').addEventListener('click', openCompareModal);
+            document.getElementById('btn-clear-compare').addEventListener('click', () => {
+                compareList = [];
+                updateCompareDock();
+                renderGrid();
+            });
+            document.getElementById('modal-close').addEventListener('click', () => {
+                document.getElementById('shoe-modal').style.display = 'none';
+            });
+            document.getElementById('shoe-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'shoe-modal') e.target.style.display = 'none';
+            });
+
+            function init(data) {
+                allShoes = (data && data.shoes) ? data.shoes : [];
+                renderGrid();
+            }
+
+            if (location.protocol === 'file:' && window.SHOES_DATA) {
+                init(window.SHOES_DATA);
+            } else {
+                fetch('../data/shoes.json')
+                    .then(r => r.json())
+                    .then(init)
+                    .catch(() => {
+                        if (window.SHOES_DATA) init(window.SHOES_DATA);
+                    });
+            }
+        })();
+    </script>
+</body>
+
+</html>

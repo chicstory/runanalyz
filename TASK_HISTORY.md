@@ -7,6 +7,7 @@
 - **수정한 내용**:
   - `en/index.html`, `en/en.js` 신설: `Miles (min/mi · mph) ⇄ Kilometers (min/km · km/h)` 글로벌 단위 토글, 4대 계산기(VDOT & EF, 트레드밀 ⇄ 야외 페이스, 카보넨 심박존, 마라톤 스플릿 전략) + 7일 맞춤 플래너(`.ics` 내보내기 · PNG 요약 카드 저장) 탑재.
   - `en/injury.html` 신설: 12개 하체 부위 인터랙티브 SVG 진단맵, 신호등 기준(Go/Caution/Stop), 즉시 행동 체크리스트 탑재(AdSense 미포함).
+  - `en/shoes.html` 신설: `data/shoes.json`(133종) 연동, 상점/가격 링크 및 광고(AdFit/AdSense) 전면 제외, 기능별 분류·정가(MSRP) 등급·1:1 스펙 비교표 탑재.
   - `index.html`, `sitemap.xml`: `hreflang`(`en`, `ko`, `x-default`) 태그 및 헤더 언어 전환(`EN` ⇄ `한국어`) 링크 추가, `/en/` 및 `/en/injury.html` 색인 등록.
 - **앞으로 지킬 규칙**: 아티클·국내 마라톤 일정은 한국어 루트(`index.html`)에만 유지하고, `en/`은 무서버 글로벌 도구 중심(단위 토글 포함)으로 유지한다.
 
