@@ -1,3 +1,10 @@
+## [2026-12-18] 🇰🇷 한국어 주력 운영 전환 (`hreflang="x-default"` 루트 복원)
+- **요청사항**: 2026년 11월 구글 코어 업데이트 이후 서치콘솔 실적·색인(109개 정상 유지) 점검 결과를 바탕으로, 영문판(`en/`)은 현 상태 유지하고 한국어판 주력 운영으로 방향 확정 및 `x-default` 수정.
+- **수정한 내용**: `index.html`, `en/index.html`, `en/injury.html`, `en/shoes.html`의 `hreflang="x-default"` 대상을 영문 URL(`/en/...`)에서 한국어 기본 URL(`https://runanalyz.com/`, `/injury.html`, `/shoes.html`)로 변경.
+- **앞으로 지킬 규칙**: `en/`은 추가 확장 없이 무서버 유틸리티로 유지하고, 신규 콘텐츠·SEO는 한국어판 실전 경험 및 도구(계산기·러닝화 비교·부상 진단맵) 중심으로 집중한다.
+
+---
+
 ## [2026-12-13] 🧦 발가락 양말 아티클 쿠팡 파트너스 링크 1호 활성화
 - **요청사항**: `quick-dry-toe-socks-running-blister-toe-splay.html`에 인진지 런 오리지널 5지 양말 쿠팡 파트너스 링크 및 공정위 대가성 문구 활성화 후 배포.
 - **수정한 내용**: `articles/quick-dry-toe-socks-running-blister-toe-splay.html` 내 `[COUPANG_PARTNERS_SLOT]` 주석 해제, `https://link.coupang.com/a/jqvgp85gOG`(`rel="sponsored nofollow noopener"`) 및 공정위 문구 적용.
